@@ -6,8 +6,9 @@
  * Legal operator details stay in `legal` and are shown only in the footer,
  * privacy, terms, and JSON-LD legalName / parentOrganization.
  *
- * Contact phone, email and a street address are placeholders until set.
- * Prefer env vars on Miragano so production values are not committed.
+ * The customer-facing site does not publish a phone number or email address.
+ * The quote form is the contact path. Prefer env vars on Miragano so production
+ * values are not committed.
  */
 
 function trimSlash(url) {
@@ -21,10 +22,8 @@ function env(name, fallback = "") {
 
 export function loadConfig(overrides = {}) {
   const brandName = env("BRAND_NAME", "Same Day Courier");
-  const siteUrl = trimSlash(env("SITE_URL", "https://onarvo-landing.miragano.app"));
+  const siteUrl = trimSlash(env("SITE_URL", "https://samedaycourier.miragano.app"));
 
-  const phone = env("CONTACT_PHONE");
-  const email = env("CONTACT_EMAIL");
   const tradingAddress = env("TRADING_ADDRESS");
 
   const legalName = env("LEGAL_NAME", "Onarvo Ltd");
@@ -37,8 +36,6 @@ export function loadConfig(overrides = {}) {
   const config = {
     brandName,
     siteUrl,
-    phone,
-    email,
     tradingAddress,
     city: "Leicester",
     region: "East Midlands",
@@ -65,28 +62,8 @@ export function publicConfig(config) {
   return {
     brandName: config.brandName,
     siteUrl: config.siteUrl,
-    phone: config.phone,
-    email: config.email,
     city: config.city,
     legalName: config.legal.name,
     companyNumber: config.legal.companyNumber,
   };
-}
-
-export function hasPhone(config) {
-  return Boolean(config.phone);
-}
-
-export function hasEmail(config) {
-  return Boolean(config.email);
-}
-
-export function telHref(config) {
-  if (!config.phone) return "";
-  return `tel:${config.phone.replace(/[^\d+]/g, "")}`;
-}
-
-export function mailtoHref(config) {
-  if (!config.email) return "";
-  return `mailto:${config.email}`;
 }

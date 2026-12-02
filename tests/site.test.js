@@ -11,8 +11,6 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const cfg = loadConfig({
   brandName: "Same Day Courier",
   siteUrl: "https://example.test",
-  phone: "0116 000 0000",
-  email: "hello@example.test",
   legal: {
     name: "Onarvo Ltd",
     companyNumber: "17040899",
@@ -105,10 +103,12 @@ test("robots allow major AI crawlers and llms.txt describes the service", async 
   assert.match(sitemap.text, /https:\/\/example.test\/group/);
 });
 
-test("group page keeps Onarvo Group content and is not in primary nav on home", async () => {
+test("group page keeps Onarvo Group content and is not in the home header", async () => {
   const home = await get("/");
-  const nav = home.text.split('aria-label="Primary"')[1].split("</nav>")[0];
-  assert.doesNotMatch(nav, /Onarvo/);
+  const header = home.text.split("<header")[1].split("</header>")[0];
+  assert.doesNotMatch(header, /Onarvo/);
+  assert.doesNotMatch(home.text, /Call us/);
+  assert.match(home.text, /Step 1 of 3: from and to/);
   const group = await get("/group");
   assert.equal(group.res.status, 200);
   assert.match(group.text, /Software and services, built to last/);

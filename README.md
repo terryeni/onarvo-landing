@@ -2,7 +2,7 @@
 
 Conversion-focused same-day courier website. A customer who needs something moved today fills in a quote request, and the request is emailed to operations.
 
-This repository is what is live at `https://onarvo-landing.miragano.app/`. The previous static Onarvo Group page is kept at `/group`.
+The product host is `https://samedaycourier.miragano.app`. The previous static Onarvo Group page is kept at `/group`.
 
 ## Brand
 
@@ -15,11 +15,13 @@ Set it in one place:
 
 Change `BRAND_NAME` (and, when you have a domain, `SITE_URL`) to rebrand. Do not put Onarvo in `BRAND_NAME`, titles, OG tags or JSON-LD `name`. Onarvo Ltd appears only as the legal operator (footer, privacy, terms, JSON-LD `legalName` / `parentOrganization`).
 
+The quote form is the only customer contact path. The site does not publish a phone number or email address.
+
 ## Domain assumed for canonical URLs
 
-`SITE_URL` defaults to `https://onarvo-landing.miragano.app`.
+`SITE_URL` defaults to `https://samedaycourier.miragano.app`.
 
-That is the hostname that actually serves this repo today. The old canonical host `https://onarvo.group` is still referenced in git history, but it was not serving this site reliably when this was built. When the courier has its own domain (or `onarvo.group` is pointed here and healthy), set `SITE_URL` to that origin, no trailing slash. Canonical, Open Graph, sitemap, JSON-LD and `/llms.txt` all read from it.
+Canonical, Open Graph, sitemap, JSON-LD and `/llms.txt` all read from it. Set `SITE_URL` when the product moves to its own domain, no trailing slash.
 
 ## How this is hosted (Miragano)
 
@@ -35,7 +37,7 @@ This repo is now a small Node.js 22 app:
 4. Start command: `npm start`
 5. Port: `8080` (the app also honours `$PORT` and listens on `0.0.0.0`)
 
-Static files live in `public/`. `server.js` serves them and handles `POST /api/quote`.
+Static files live in `public/`. `server.js` serves them, generates location/service/guide pages from `lib/` data, and handles `POST /api/quote`.
 
 ## Run locally
 
@@ -62,9 +64,7 @@ Set these for a real public site:
 | Name | Purpose |
 | --- | --- |
 | `BRAND_NAME` | Public courier name. Default `Same Day Courier`. |
-| `SITE_URL` | Canonical origin. Default `https://onarvo-landing.miragano.app`. |
-| `CONTACT_PHONE` | Click-to-call number. Empty shows a placeholder. |
-| `CONTACT_EMAIL` | Public email. Empty shows a placeholder. |
+| `SITE_URL` | Canonical origin. Default `https://samedaycourier.miragano.app`. |
 | `TRADING_ADDRESS` | Leicester street address for JSON-LD. Empty publishes city only. |
 | `LEGAL_NAME` | Default `Onarvo Ltd`. |
 | `COMPANY_NUMBER` | Default `17040899`. |
@@ -76,15 +76,11 @@ Set these for a real public site:
 
 Until these are set, the site stays honest and does not invent them:
 
-- Public phone (`CONTACT_PHONE`)
-- Public email (`CONTACT_EMAIL`)
 - Trading street address in Leicester (`TRADING_ADDRESS`)
-- Final courier brand (`BRAND_NAME`) if you do not want "Same Day Courier"
-- Canonical domain (`SITE_URL`) when the product has its own hostname
 - Resend from/to addresses and API key
 
 Do not invent testimonials, logos, ratings, prices, job counts, insurance amounts or accreditations.
 
 ## Quote handler
 
-`POST /api/quote` validates the form on the server, ignores honeypot fills, rate-limits by IP, and sends a summary email through Resend's HTTP API. Reply-To is the customer. Tests mock Resend and never send real mail.
+`POST /api/quote` validates the form on the server, ignores honeypot fills, rate-limits by IP, and sends a summary email through Resend's HTTP API. Reply-To is the customer. Tests mock Resend and never send real mail. If sending fails, the form keeps the customer's entries and asks them to try again.

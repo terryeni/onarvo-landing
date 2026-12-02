@@ -22,8 +22,6 @@ function config(extra = {}) {
   return loadConfig({
     brandName: "Same Day Courier",
     siteUrl: "https://example.test",
-    phone: "0116 000 0000",
-    email: "quotes@example.test",
     resendApiKey: "re_test",
     quote: {
       toEmail: "ops@example.test",
@@ -163,6 +161,29 @@ test("invalid quotes do not consume the rate limit", async () => {
       body: JSON.stringify(valid),
     });
     assert.equal(ok.status, 200);
+  } finally {
+    await new Promise((resolve) => app.close(resolve));
+  }
+});
+
+test("failed send asks the customer to retry and does not mention phone or email", async () => {
+  const app = createApp({
+    config: config(),
+    sendEmail: async () => ({ ok: false, error: "resend down" }),
+  });
+  await new Promise((resolve) => app.listen(0, "127.0.0.1", resolve));
+  const { port } = app.address();
+  try {
+    const res = await fetch(`http://127.0.0.1:${port}/api/quote`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(valid),
+    });
+    const body = await res.json();
+    assert.equal(res.status, 502);
+    assert.match(body.error, /Try sending again/);
+    assert.doesNotMatch(body.error, /call/i);
+    assert.doesNotMatch(body.error, /email us/i);
   } finally {
     await new Promise((resolve) => app.close(resolve));
   }

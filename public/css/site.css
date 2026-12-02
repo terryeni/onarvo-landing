@@ -67,21 +67,55 @@ img { max-width: 100%; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 .hero { padding: 56px 0 36px; position: relative; }
-.hero::before {
+.hero::before, .hero-convert::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background:
     radial-gradient(520px 320px at 85% -10%, rgba(245,193,74,.12), transparent 60%),
     radial-gradient(420px 280px at 0% 20%, rgba(42,127,237,.08), transparent 60%);
 }
+.hero-convert { padding: 28px 0 20px; position: relative; }
+.convert-wrap { position: relative; }
+.convert-wrap h1 { margin-bottom: 0; }
+.convert-wrap .lede { margin-top: 10px; margin-bottom: 18px; max-width: 42ch; }
+.convert-wrap .quote-card,
+.seo-form .quote-card { max-width: 640px; }
 .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 36px; align-items: start; position: relative; }
 .eyebrow {
   display: inline-flex; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
   color: var(--muted); background: var(--panel); border: 1px solid var(--line); padding: 5px 12px; border-radius: 999px; margin-bottom: 18px;
 }
-h1 { font-size: clamp(36px, 6vw, 58px); line-height: 1.05; letter-spacing: -.04em; font-weight: 850; max-width: 14ch; }
+h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.05; letter-spacing: -.04em; font-weight: 850; max-width: 16ch; }
 .lede { margin-top: 18px; font-size: clamp(16px, 2vw, 19px); color: var(--muted); max-width: 48ch; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .promise { margin-top: 22px; color: var(--muted); font-size: 14px; }
+.progress-label { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+.progress {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; list-style: none; margin-bottom: 16px;
+}
+.progress li {
+  display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); font-weight: 600;
+}
+.progress li span {
+  width: 22px; height: 22px; border-radius: 999px; border: 1px solid var(--line);
+  display: grid; place-items: center; font-size: 11px;
+}
+.progress li.is-current { color: var(--text); }
+.progress li.is-current span { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.progress li.is-done span { background: var(--panel2); color: var(--ok); }
+.step-title { font-size: 18px; letter-spacing: -.02em; margin: 4px 0 8px; }
+.form-nav { display: flex; gap: 10px; margin-top: 16px; }
+.form-nav .btn-primary { flex: 1; }
+.quote-card { margin-top: 4px; }
+.seo-hero { padding: 36px 24px 12px; }
+.seo-form { padding-bottom: 24px; }
+.seo-body { padding-bottom: 48px; }
+.seo-body .prose { margin-top: 28px; }
+.link-block { margin-top: 28px; }
+.link-block h2 { font-size: 20px; }
+.link-list { list-style: none; margin-top: 12px; display: grid; gap: 8px; }
+.link-list a { color: var(--text); }
+.link-list-wrap { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px 18px; }
+.related { margin-top: 36px; }
 
 .card {
   background: var(--panel); border: 1px solid var(--line); border-radius: calc(var(--radius) + 4px); padding: 22px;
@@ -108,7 +142,8 @@ textarea { min-height: 88px; resize: vertical; }
 .form-status.error { color: var(--err); }
 .form-status.ok { color: var(--ok); }
 .field-error { color: var(--err); font-size: 12px; margin-top: 4px; display: none; }
-.field-error.is-on { display: block; }
+.field-error.is-on { display: block; margin-bottom: 8px; }
+.btn-next { margin-top: 16px; }
 .invalid { border-color: var(--err); }
 fieldset {
   border: 1px solid var(--line);
@@ -206,10 +241,12 @@ details p { color: var(--muted); padding-bottom: 14px; }
   .nav-actions .btn-secondary { display: none; }
   .nav-actions .btn { padding: 10px 12px; font-size: 13px; white-space: nowrap; }
   .brand { font-size: 16px; white-space: nowrap; }
-  .hero-actions { display: none; }
   h1 { max-width: none; }
   .hero { padding: 36px 0 24px; }
+  .hero-convert { padding: 20px 0 16px; }
   .quote-first { padding: 28px 18px; }
+  .progress { font-size: 11px; }
+  .progress li { flex-direction: column; align-items: flex-start; gap: 4px; }
   .sticky-cta { display: flex; }
   .sticky-cta.is-hidden { display: none; }
 }

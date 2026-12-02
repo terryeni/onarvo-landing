@@ -5,6 +5,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadConfig } from "./config.js";
 import { tokensFor } from "./lib/seo.js";
 import { replaceTokens } from "./lib/html.js";
+import { getSeoPage, normalizePath } from "./lib/pages.js";
+import { llmsTxt, renderSeoPage, sitemapXml } from "./lib/render.js";
 import { validateQuote, newQuoteId } from "./lib/quote.js";
 import { sendQuoteEmails } from "./lib/mail.js";
 import { clientIp, createRateLimiter } from "./lib/rate-limit.js";
@@ -132,7 +134,7 @@ export function createApp({ config = loadConfig(), sendEmail, limiter = createRa
 
     const limit = limiter.check(ip);
     if (!limit.ok) {
-      json(res, 429, { ok: false, error: "Too many quote requests. Try again shortly, or call or email us." }, { "Retry-After": String(limit.retryAfterSec) });
+      json(res, 429, { ok: false, error: "Too many quote requests. Your details are still here. Wait a few minutes and try sending again." }, { "Retry-After": String(limit.retryAfterSec) });
       return;
     }
 
@@ -144,7 +146,7 @@ export function createApp({ config = loadConfig(), sendEmail, limiter = createRa
     if (!mail.ok) {
       json(res, 502, {
         ok: false,
-        error: "We could not send that just now. Call or email us and we will quote you directly.",
+        error: "We could not send that just now. Your details are still here. Try sending again.",
       });
       return;
     }
@@ -209,6 +211,22 @@ export function createApp({ config = loadConfig(), sendEmail, limiter = createRa
       }
       if (urlPath === "/health") {
         json(res, 200, { ok: true });
+        return;
+      }
+      if (urlPath === "/sitemap.xml") {
+        send(res, 200, sitemapXml(config), { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=300" });
+        return;
+      }
+      if (urlPath === "/llms.txt") {
+        send(res, 200, llmsTxt(config), { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=300" });
+        return;
+      }
+      const seoPage = getSeoPage(normalizePath(urlPath));
+      if (seoPage) {
+        send(res, 200, renderSeoPage(seoPage, config), {
+          "Content-Type": "text/html; charset=utf-8",
+          "Cache-Control": "no-cache",
+        });
         return;
       }
       if (req.method !== "GET" && req.method !== "HEAD") {
