@@ -1,0 +1,13 @@
+{
+  "name": "same-day-courier",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/quote.test.js tests/site.test.js",
+    "lint": "node --check server.js config.js lib/content.js lib/html.js lib/mail.js lib/quote.js lib/rate-limit.js lib/seo.js tests/quote.test.js tests/site.test.js"
+  }
+}

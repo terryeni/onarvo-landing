@@ -1,0 +1,142 @@
+import assert from "node:assert/strict";
+import { after, before, test } from "node:test";
+import { loadConfig } from "../config.js";
+import { jsonLd } from "../lib/seo.js";
+import { createApp } from "../server.js";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const cfg = loadConfig({
+  brandName: "Same Day Courier",
+  siteUrl: "https://example.test",
+  phone: "0116 000 0000",
+  email: "hello@example.test",
+  legal: {
+    name: "Onarvo Ltd",
+    companyNumber: "17040899",
+    jurisdiction: "England and Wales",
+    registeredAddress: "Unit 30 The Mansley Centre, Timothy's Bridge Road, Stratford-Upon-Avon, CV37 9NQ",
+  },
+  quote: { toEmail: "ops@example.test", fromEmail: "quotes@example.test", sendCustomerConfirmation: false },
+  resendApiKey: "re_test",
+});
+
+let server;
+let base;
+
+before(async () => {
+  server = createApp({ config: cfg, sendEmail: async () => ({ ok: true }) });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  base = `http://127.0.0.1:${server.address().port}`;
+});
+
+after(async () => {
+  await new Promise((resolve) => server.close(resolve));
+});
+
+async function get(pathname) {
+  const res = await fetch(base + pathname);
+  const text = await res.text();
+  return { res, text };
+}
+
+function parseLd(html) {
+  const match = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(match, "JSON-LD script missing");
+  return JSON.parse(match[1]);
+}
+
+test("home page uses the courier brand, not Onarvo, in title and OG", async () => {
+  const { res, text } = await get("/");
+  assert.equal(res.status, 200);
+  assert.match(text, /<title>Same Day Courier/);
+  assert.match(text, /Need it moved today\?/);
+  assert.match(text, /og:site_name" content="Same Day Courier"/);
+  assert.doesNotMatch(text, /<title>[^<]*Onarvo/);
+  assert.doesNotMatch(text, /og:site_name" content="Onarvo/);
+  assert.match(text, /trading name of Onarvo Ltd/);
+  assert.doesNotMatch(text, /\u2014/);
+});
+
+test("JSON-LD names the brand and uses Onarvo Ltd only as legalName / parent", async () => {
+  const { text } = await get("/");
+  const doc = parseLd(text);
+  const org = doc["@graph"].find((n) => n["@type"] === "Organization" && n.name === "Same Day Courier");
+  const local = doc["@graph"].find((n) => Array.isArray(n["@type"]) && n["@type"].includes("CourierService"));
+  const faq = doc["@graph"].find((n) => n["@type"] === "FAQPage");
+  const crumbs = doc["@graph"].find((n) => n["@type"] === "BreadcrumbList");
+  const service = doc["@graph"].find((n) => n["@type"] === "Service");
+  const parent = doc["@graph"].find((n) => n.legalName === "Onarvo Ltd" && n.name === "Onarvo Ltd");
+  assert.ok(org);
+  assert.equal(org.legalName, "Onarvo Ltd");
+  assert.ok(local);
+  assert.equal(local.name, "Same Day Courier");
+  assert.ok(!local.streetAddress);
+  assert.ok(!local.aggregateRating);
+  assert.ok(!local.review);
+  assert.ok(faq.mainEntity.length >= 4);
+  assert.ok(crumbs);
+  assert.ok(service);
+  assert.ok(parent);
+  assert.equal(parent.identifier.value, "17040899");
+});
+
+test("jsonLd helper matches served markup types", () => {
+  const doc = jsonLd("/", cfg);
+  const types = doc["@graph"].flatMap((n) => (Array.isArray(n["@type"]) ? n["@type"] : [n["@type"]]));
+  for (const needed of ["Organization", "LocalBusiness", "CourierService", "Service", "FAQPage", "BreadcrumbList"]) {
+    assert.ok(types.includes(needed), `missing ${needed}`);
+  }
+});
+
+test("robots allow major AI crawlers and llms.txt describes the service", async () => {
+  const robots = await get("/robots.txt");
+  assert.equal(robots.res.status, 200);
+  assert.match(robots.text, /GPTBot/);
+  assert.match(robots.text, /ClaudeBot/);
+  assert.match(robots.text, /PerplexityBot/);
+  assert.match(robots.text, /Sitemap: https:\/\/example.test\/sitemap.xml/);
+  const llms = await get("/llms.txt");
+  assert.match(llms.text, /Same Day Courier is a UK same-day courier/);
+  assert.match(llms.text, /Leicester/);
+  const sitemap = await get("/sitemap.xml");
+  assert.match(sitemap.text, /https:\/\/example.test\/group/);
+});
+
+test("group page keeps Onarvo Group content and is not in primary nav on home", async () => {
+  const home = await get("/");
+  const nav = home.text.split('aria-label="Primary"')[1].split("</nav>")[0];
+  assert.doesNotMatch(nav, /Onarvo/);
+  const group = await get("/group");
+  assert.equal(group.res.status, 200);
+  assert.match(group.text, /Software and services, built to last/);
+  assert.match(group.text, /Onarvo Group/);
+  assert.doesNotMatch(group.text, /\u2014/);
+});
+
+test("privacy and terms name the legal operator", async () => {
+  const privacy = await get("/privacy");
+  const terms = await get("/terms");
+  assert.match(privacy.text, /Onarvo Ltd/);
+  assert.match(privacy.text, /17040899/);
+  assert.match(terms.text, /registered in England and Wales/);
+});
+
+test("copy files do not contain em dashes", () => {
+  const files = [];
+  function walk(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (/\.(html|txt|js|md|xml)$/.test(entry.name)) files.push(full);
+    }
+  }
+  walk(path.join(ROOT, "public"));
+  walk(path.join(ROOT, "lib"));
+  for (const file of files) {
+    const text = fs.readFileSync(file, "utf8");
+    assert.equal(text.includes("\u2014"), false, `em dash in ${file}`);
+  }
+});

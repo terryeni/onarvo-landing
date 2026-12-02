@@ -1,33 +1,39 @@
-# Status: onarvo-landing
+# Status: same-day courier site
 
-Last updated: 9 Nov 2026
+Last updated: 2 Dec 2026
 
 ## What this is
 
-Public landing page for Onarvo Group (onarvo.com, per the repo description). Single static HTML page with corporate governance documents.
+Customer-facing same-day courier site for a standalone product brand (default name: Same Day Courier), operated by Onarvo Ltd. Quote requests are emailed through Resend. The previous Onarvo Group landing page now lives at `/group`.
+
+Live host for this repo: `https://onarvo-landing.miragano.app/`.
 
 ## Current state
 
-**Active.** Published Supply Chain Payment Procedure and Action Plan (9 Nov 2026).
+**In review.** Courier landing page, `/group` archive, quote API, SEO/AEO assets and tests are in this change. Not merged. Not deployed.
 
 ## Recent activity
 
-- 2026-11-09 - Published: Supply Chain Payment Procedure and Action Plan v1.0 (adopted 9 Nov 2026)
-- 2026-06-21 - Launch: static landing page for onarvo.com
+- 2026-12-02 - Rebuild as a conversion-focused same-day courier site with server-side quote email, JSON-LD, `/llms.txt`, and the group page moved to `/group`.
+- 2026-11-09 - Published: Supply Chain Payment Procedure and Action Plan v1.0 (adopted 9 Nov 2026), still linked from `/group`.
+- 2026-06-21 - Launch: static landing page for onarvo.com / onarvo.group.
 
 ## Open work
 
-In progress: Publishing supply chain payment plan as required for public procurement compliance.
+- Switch the Miragano project from static HTML to an **App** (Node.js 22, `npm ci`, `npm test`, `npm start`, port 8080).
+- Set `RESEND_API_KEY`, `QUOTE_TO_EMAIL`, `QUOTE_FROM_EMAIL` on Miragano.
+- Replace placeholders: `BRAND_NAME`, `CONTACT_PHONE`, `CONTACT_EMAIL`, `TRADING_ADDRESS`, `SITE_URL` when the product domain is ready.
+- Do not merge or deploy from this change until those values are agreed.
 
 ## Stack and how to run
 
-- Static HTML (`index.html`) with favicons, OG image, sitemap and robots.txt. No build step.
-- `vercel.json` is present. GitHub Pages is not enabled.
-- Run by opening `index.html`, or deploy as a static site.
+- Node.js 22, no framework. `server.js` serves `public/` and `POST /api/quote`.
+- `npm test` (node:test, Resend mocked). `npm start` listens on `0.0.0.0:$PORT`.
+- Config: `config.js` plus env vars documented in README.md.
 
-## Known gaps and next steps
+## Hosting note
 
-Unknown - owner to confirm. No README, so the live host and domain setup are not documented in the repo.
+This repo matched the live HTML at `onarvo-landing.miragano.app` byte-for-byte before this change. Miragano was serving it as a static site (Caddy, site rewrite). There was no Dockerfile, package.json or Miragano config in the repo. `vercel.json` was leftover from Vercel and has been removed. Quotes need the Node app runtime described in the README.
 
 ## Owner
 

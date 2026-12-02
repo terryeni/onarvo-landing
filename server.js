@@ -1,0 +1,233 @@
+import http from "node:http";
+import fs from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { loadConfig } from "./config.js";
+import { tokensFor } from "./lib/seo.js";
+import { replaceTokens } from "./lib/html.js";
+import { validateQuote, newQuoteId } from "./lib/quote.js";
+import { sendQuoteEmails } from "./lib/mail.js";
+import { clientIp, createRateLimiter } from "./lib/rate-limit.js";
+
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const PUBLIC = path.join(ROOT, "public");
+const MAX_BODY = 16 * 1024;
+
+const TYPES = {
+  ".html": "text/html; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".pdf": "application/pdf",
+  ".ico": "image/x-icon",
+  ".webp": "image/webp",
+};
+
+const PAGES = new Map([
+  ["/", { file: "index.html", path: "/" }],
+  ["/index.html", { file: "index.html", path: "/" }],
+  ["/group", { file: "group/index.html", path: "/group" }],
+  ["/group/", { file: "group/index.html", path: "/group" }],
+  ["/group/index.html", { file: "group/index.html", path: "/group" }],
+  ["/privacy", { file: "privacy/index.html", path: "/privacy" }],
+  ["/privacy/", { file: "privacy/index.html", path: "/privacy" }],
+  ["/privacy/index.html", { file: "privacy/index.html", path: "/privacy" }],
+  ["/terms", { file: "terms/index.html", path: "/terms" }],
+  ["/terms/", { file: "terms/index.html", path: "/terms" }],
+  ["/terms/index.html", { file: "terms/index.html", path: "/terms" }],
+]);
+
+const TEMPLATE_FILES = new Set([".html", ".txt", ".xml"]);
+
+function securityHeaders(extra = {}) {
+  return {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "X-Frame-Options": "DENY",
+    "Content-Security-Policy":
+      "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+    "Permissions-Policy": "geolocation=(), camera=(), microphone=()",
+    ...extra,
+  };
+}
+
+function send(res, status, body, headers = {}) {
+  const payload = typeof body === "string" || Buffer.isBuffer(body) ? body : JSON.stringify(body);
+  res.writeHead(status, {
+    ...securityHeaders(headers),
+    "Content-Length": Buffer.byteLength(payload),
+  });
+  res.end(payload);
+}
+
+function json(res, status, body, extra = {}) {
+  send(res, status, body, { "Content-Type": "application/json; charset=utf-8", ...extra });
+}
+
+async function readBody(req) {
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of req) {
+    size += chunk.length;
+    if (size > MAX_BODY) {
+      const err = new Error("Payload too large");
+      err.status = 413;
+      throw err;
+    }
+    chunks.push(chunk);
+  }
+  return Buffer.concat(chunks).toString("utf8");
+}
+
+function safeJoin(urlPath) {
+  const decoded = decodeURIComponent(urlPath.split("?")[0].split("#")[0]);
+  const rel = decoded.replace(/^\/+/, "");
+  const abs = path.normalize(path.join(PUBLIC, rel));
+  if (!abs.startsWith(PUBLIC)) return null;
+  return abs;
+}
+
+export function createApp({ config = loadConfig(), sendEmail, limiter = createRateLimiter(), fetchImpl } = {}) {
+  async function handleQuote(req, res) {
+    if (req.method === "GET") {
+      json(res, 405, { ok: false, error: "Use POST to send a quote request." });
+      return;
+    }
+    if (req.method !== "POST") {
+      json(res, 405, { ok: false, error: "Method not allowed." });
+      return;
+    }
+
+    const ip = clientIp(req);
+
+    let raw;
+    try {
+      raw = await readBody(req);
+    } catch (err) {
+      json(res, err.status || 400, { ok: false, error: err.message || "Could not read the request." });
+      return;
+    }
+
+    let body;
+    try {
+      body = raw ? JSON.parse(raw) : {};
+    } catch {
+      json(res, 400, { ok: false, error: "Send the quote as JSON." });
+      return;
+    }
+
+    const result = validateQuote(body);
+    if (result.honeypot) {
+      json(res, 200, { ok: true });
+      return;
+    }
+    if (!result.ok) {
+      json(res, 400, { ok: false, error: "Please check the highlighted fields.", errors: result.errors });
+      return;
+    }
+
+    const limit = limiter.check(ip);
+    if (!limit.ok) {
+      json(res, 429, { ok: false, error: "Too many quote requests. Try again shortly, or call or email us." }, { "Retry-After": String(limit.retryAfterSec) });
+      return;
+    }
+
+    const id = newQuoteId();
+    const mail = sendEmail
+      ? await sendEmail({ config, data: result.data, id, fetchImpl })
+      : await sendQuoteEmails({ config, data: result.data, id, fetchImpl });
+
+    if (!mail.ok) {
+      json(res, 502, {
+        ok: false,
+        error: "We could not send that just now. Call or email us and we will quote you directly.",
+      });
+      return;
+    }
+
+    json(res, 200, { ok: true, warning: mail.warning || undefined });
+  }
+
+  async function serveFile(req, res, urlPath) {
+    const page = PAGES.get(urlPath);
+    let filePath;
+    let pagePath = null;
+    if (page) {
+      filePath = path.join(PUBLIC, page.file);
+      pagePath = page.path;
+    } else {
+      filePath = safeJoin(urlPath);
+      if (!filePath) {
+        send(res, 400, "Bad request", { "Content-Type": "text/plain; charset=utf-8" });
+        return;
+      }
+      try {
+        const st = await fs.stat(filePath);
+        if (st.isDirectory()) filePath = path.join(filePath, "index.html");
+      } catch {
+        const withIndex = path.join(filePath, "index.html");
+        try {
+          await fs.stat(withIndex);
+          filePath = withIndex;
+        } catch {
+          const notFound = await fs.readFile(path.join(PUBLIC, "404.html"), "utf8").catch(() => "Not found");
+          send(res, 404, replaceTokens(notFound, tokensFor("/", config)), { "Content-Type": "text/html; charset=utf-8" });
+          return;
+        }
+      }
+    }
+
+    const ext = path.extname(filePath).toLowerCase();
+    const type = TYPES[ext] || "application/octet-stream";
+    try {
+      if (TEMPLATE_FILES.has(ext) || pagePath) {
+        const raw = await fs.readFile(filePath, "utf8");
+        const html = replaceTokens(raw, tokensFor(pagePath || "/", config));
+        send(res, 200, html, { "Content-Type": type, "Cache-Control": ext === ".html" ? "no-cache" : "public, max-age=300" });
+        return;
+      }
+      const buf = await fs.readFile(filePath);
+      send(res, 200, buf, { "Content-Type": type, "Cache-Control": "public, max-age=86400" });
+    } catch {
+      const notFound = await fs.readFile(path.join(PUBLIC, "404.html"), "utf8").catch(() => "Not found");
+      send(res, 404, replaceTokens(notFound, tokensFor("/", config)), { "Content-Type": "text/html; charset=utf-8" });
+    }
+  }
+
+  return http.createServer(async (req, res) => {
+    try {
+      const url = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
+      const urlPath = url.pathname;
+
+      if (urlPath === "/api/quote") {
+        await handleQuote(req, res);
+        return;
+      }
+      if (urlPath === "/health") {
+        json(res, 200, { ok: true });
+        return;
+      }
+      if (req.method !== "GET" && req.method !== "HEAD") {
+        send(res, 405, "Method not allowed", { "Content-Type": "text/plain; charset=utf-8" });
+        return;
+      }
+      await serveFile(req, res, urlPath);
+    } catch (err) {
+      console.error(err);
+      json(res, 500, { ok: false, error: "Something went wrong." });
+    }
+  });
+}
+
+const isMain = process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
+if (isMain) {
+  const port = Number(process.env.PORT || 8080);
+  const host = "0.0.0.0";
+  createApp().listen(port, host, () => {
+    console.log(`Same-day courier site listening on ${host}:${port}`);
+  });
+}
