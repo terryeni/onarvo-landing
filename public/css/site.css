@@ -75,7 +75,7 @@ img { max-width: 100%; }
 }
 .hero-convert { padding: 28px 0 20px; position: relative; }
 .convert-wrap { position: relative; }
-.convert-wrap h1 { margin-bottom: 0; }
+.convert-wrap h1 { margin-bottom: 0; max-width: 18ch; }
 .convert-wrap .lede { margin-top: 10px; margin-bottom: 18px; max-width: 42ch; }
 .convert-wrap .quote-card,
 .seo-form .quote-card { max-width: 640px; }
@@ -116,6 +116,21 @@ h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.05; letter-spacing: -.04e
 .link-list a { color: var(--text); }
 .link-list-wrap { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px 18px; }
 .related { margin-top: 36px; }
+.crumbs { margin-bottom: 16px; }
+.crumbs ol { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; font-size: 13px; color: var(--muted); }
+.crumbs li:not(:last-child)::after { content: ">"; margin-left: 8px; color: var(--muted); }
+.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover { color: var(--text); }
+.crumbs [aria-current="page"] { color: var(--text); }
+.table-wrap { overflow-x: auto; margin-top: 16px; }
+.seo-body table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.seo-body th, .seo-body td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+.seo-body th { background: var(--panel); }
+.seo-body caption { caption-side: top; text-align: left; color: var(--muted); padding-bottom: 8px; }
+.hub-list { list-style: none; display: grid; gap: 14px; margin-top: 24px; }
+.hub-list a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; text-decoration: none; }
+.hub-list h3 { font-size: 17px; margin-bottom: 6px; }
+.hub-list p { color: var(--muted); font-size: 14px; }
 
 .card {
   background: var(--panel); border: 1px solid var(--line); border-radius: calc(var(--radius) + 4px); padding: 22px;

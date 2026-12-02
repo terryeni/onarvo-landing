@@ -62,6 +62,8 @@ export function loadConfig(overrides = {}) {
       sendCustomerConfirmation: env("SEND_CUSTOMER_CONFIRMATION", "false") === "true",
     },
     resendApiKey: env("RESEND_API_KEY"),
+    googleSiteVerification: env("GOOGLE_SITE_VERIFICATION"),
+    bingSiteVerification: env("BING_SITE_VERIFICATION"),
   };
 
   const merged = { ...config, ...overrides };

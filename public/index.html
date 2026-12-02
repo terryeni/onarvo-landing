@@ -6,22 +6,25 @@
 <title>{{PAGE_TITLE}}</title>
 <meta name="description" content="{{META_DESCRIPTION}}" />
 <link rel="canonical" href="{{CANONICAL}}" />
+{{HREFLANG}}
 <link rel="sitemap" href="/sitemap.xml" type="application/xml" />
 <meta name="theme-color" content="#0B0C10" />
-<meta property="og:type" content="website" />
+{{VERIFICATION}}
+<meta property="og:type" content="{{OG_TYPE}}" />
 <meta property="og:site_name" content="{{BRAND_NAME_ATTR}}" />
 <meta property="og:title" content="{{OG_TITLE}}" />
 <meta property="og:description" content="{{OG_DESCRIPTION}}" />
 <meta property="og:url" content="{{OG_URL}}" />
 <meta property="og:image" content="{{OG_IMAGE}}" />
+<meta property="og:image:alt" content="{{OG_IMAGE_ALT}}" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="{{BRAND_NAME_ATTR}}: need it moved today? Same-day courier from Leicester." />
 <meta property="og:locale" content="en_GB" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="{{OG_TITLE}}" />
 <meta name="twitter:description" content="{{OG_DESCRIPTION}}" />
 <meta name="twitter:image" content="{{OG_IMAGE}}" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -39,8 +42,8 @@
 <main>
   <section class="hero-convert">
     <div class="wrap convert-wrap">
-      <h1>Need it moved today?</h1>
-      <p class="lede">Same-day courier from Leicester. Send the postcodes and we will email a quote.</p>
+      <h1>Same-day courier from Leicester</h1>
+      <p class="lede">Need it moved today? Send the postcodes and we will email a quote.</p>
       {{QUOTE_FORM}}
     </div>
   </section>
@@ -100,7 +103,7 @@
   <section class="wrap" id="locations">
     <p class="eyebrow">Coverage</p>
     <h2>Leicester base, UK-wide same-day.</h2>
-    <p class="lead">{{AREA_SUMMARY}} Same-day in each town still depends on collection time and a free vehicle.</p>
+    <p class="lead">{{AREA_SUMMARY}} Same-day in each town still depends on collection time and a free vehicle. <a href="/locations">All location pages</a>.</p>
     <ul class="link-list link-list-wrap">
       {{LOCATION_LINKS}}
     </ul>
@@ -111,15 +114,32 @@
   <section class="wrap" id="services">
     <p class="eyebrow">Services</p>
     <h2>The jobs we quote.</h2>
+    <p class="lead"><a href="/services">All service pages</a>.</p>
     <ul class="link-list link-list-wrap">
       {{SERVICE_LINKS}}
     </ul>
-    <div id="guides">
-      <p class="lead stack-md">Guides:</p>
-      <ul class="link-list">
-        {{GUIDE_LINKS}}
-      </ul>
-    </div>
+  </section>
+
+  <hr class="sec-rule" />
+
+  <section class="wrap" id="routes">
+    <p class="eyebrow">Corridors</p>
+    <h2>Common same-day runs.</h2>
+    <p class="lead">Drive times on these pages are approximate. The form quotes the actual postcodes. <a href="/routes">All route pages</a>.</p>
+    <ul class="link-list link-list-wrap">
+      {{ROUTE_LINKS}}
+    </ul>
+  </section>
+
+  <hr class="sec-rule" />
+
+  <section class="wrap" id="guides">
+    <p class="eyebrow">Guides</p>
+    <h2>How same-day actually works.</h2>
+    <p class="lead">No invented prices or collection promises. <a href="/guides">All guides</a>.</p>
+    <ul class="link-list link-list-wrap">
+      {{GUIDE_LINKS}}
+    </ul>
   </section>
 
   <hr class="sec-rule" />

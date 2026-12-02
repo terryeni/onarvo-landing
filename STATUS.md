@@ -10,10 +10,20 @@ Canonical host: `https://samedaycourier.miragano.app`.
 
 ## Current state
 
-**Live from this branch** at `samedaycourier.miragano.app`. Courier landing page with a three-step quote form, generated location/service/guide pages, quote API, and SEO/AEO assets. Group and supply-chain pages have been removed; old URLs 301 to `/`.
+**Live from this branch** at `samedaycourier.miragano.app`. Courier landing page with a three-step quote form, generated location, service, route and guide pages, hub indexes, quote API, and SEO/AEO assets. Group and supply-chain pages have been removed; old URLs 301 to `/`.
+
+## Page counts
+
+- Home, privacy, terms
+- Hubs: `/locations`, `/services`, `/guides`, `/routes`
+- 30 location pages
+- 10 service pages (including urgent same-day courier)
+- 12 corridor pages under `/routes/`
+- 17 guides (800 to 1,200 words)
 
 ## Recent activity
 
+- 2026-12-02 - On-site SEO / AEO / GEO: thicker unique copy, 15+ guides, hubs, corridor pages, 3-level breadcrumbs, related links, WebSite/Article schema, verification metas, HTML cache, favicon.ico, sitemap and llms.txt.
 - 2026-12-02 - Removed Onarvo Group, portfolio and supply-chain pages. Old `/group` and supply-chain URLs 301 to `/`. `QUOTE_TO_EMAIL` accepts comma-separated recipients.
 - 2026-12-02 - Multi-step quote form above the fold, no public phone or email, generated SEO pages for towns, services and guides, default host `samedaycourier.miragano.app`.
 - 2026-12-02 - Rebuild as a conversion-focused same-day courier site with server-side quote email, JSON-LD and `/llms.txt`.
@@ -23,6 +33,7 @@ Canonical host: `https://samedaycourier.miragano.app`.
 
 - Keep Miragano App env vars set: `RESEND_API_KEY`, `QUOTE_TO_EMAIL` (one address or a comma-separated list), `QUOTE_FROM_EMAIL`.
 - Set `TRADING_ADDRESS` when a Leicester street address is ready.
+- Set `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` when Search Console / Bing tokens are issued. Empty means those meta tags are omitted.
 
 ## Stack and how to run
 

@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
 import { loadConfig } from "../config.js";
+import { pageBodyWordCount } from "../lib/copy.js";
 import { jsonLd } from "../lib/seo.js";
-import { allSeoPages, GUIDES, LOCATIONS, SERVICES } from "../lib/pages.js";
+import { HTML_CACHE_CONTROL } from "../lib/render.js";
+import { allSeoPages, GUIDES, HUBS, LOCATIONS, ROUTES, SERVICES, sitemapEntries } from "../lib/pages.js";
 import { createApp } from "../server.js";
 
 const cfg = loadConfig({
@@ -43,6 +45,10 @@ function parseLd(html) {
   return JSON.parse(match[1]);
 }
 
+function graphTypes(doc) {
+  return doc["@graph"].flatMap((n) => (Array.isArray(n["@type"]) ? n["@type"] : [n["@type"]]));
+}
+
 function courierPaths() {
   return ["/", "/privacy", "/terms", ...allSeoPages().map((page) => page.path)];
 }
@@ -58,10 +64,12 @@ test("default SITE_URL is the courier host", () => {
   }
 });
 
-test("page data includes about 25 locations, the listed services and three guides", () => {
-  assert.equal(LOCATIONS.length, 25);
-  assert.equal(SERVICES.length, 9);
-  assert.equal(GUIDES.length, 3);
+test("page data includes 30 locations, 10 services, 17 guides, 12 routes and hubs", () => {
+  assert.equal(LOCATIONS.length, 30);
+  assert.equal(SERVICES.length, 10);
+  assert.equal(GUIDES.length, 17);
+  assert.equal(ROUTES.length, 12);
+  assert.equal(HUBS.length, 4);
   for (const name of [
     "Leicester",
     "Nottingham",
@@ -75,36 +83,97 @@ test("page data includes about 25 locations, the listed services and three guide
     "Sheffield",
     "Manchester",
     "London",
+    "Milton Keynes",
+    "Cambridge",
+    "Oxford",
+    "Bristol",
+    "Liverpool",
   ]) {
     assert.ok(LOCATIONS.some((page) => page.name === name), `missing ${name}`);
   }
+  assert.ok(SERVICES.some((page) => page.slug === "urgent-same-day-courier"));
+  assert.ok(GUIDES.some((page) => page.slug === "what-affects-a-same-day-courier-quote"));
+  assert.ok(GUIDES.some((page) => page.slug === "what-size-van-do-i-need" && page.sections.some((s) => s.table)));
 });
 
-test("generated pages have unique titles, H1s, metas and intros", async () => {
+test("location and service bodies have at least 500 words; guides have at least 800", () => {
+  for (const page of LOCATIONS) {
+    const n = pageBodyWordCount(page);
+    assert.ok(n >= 500, `${page.path} has ${n} body words`);
+    assert.ok(n <= 900, `${page.path} has ${n} body words (unexpectedly long)`);
+  }
+  for (const page of SERVICES) {
+    const n = pageBodyWordCount(page);
+    assert.ok(n >= 500, `${page.path} has ${n} body words`);
+  }
+  for (const page of GUIDES) {
+    const n = pageBodyWordCount(page);
+    assert.ok(n >= 800, `${page.path} has ${n} body words`);
+    assert.ok(n <= 1200, `${page.path} has ${n} body words`);
+  }
+});
+
+test("every sitemap URL returns 200 with unique title, unique meta, one H1, canonical and valid JSON-LD", async () => {
+  const sitemap = await get("/sitemap.xml");
+  assert.equal(sitemap.res.status, 200);
+  const locs = [...sitemap.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  const expected = sitemapEntries().map((entry) =>
+    entry.path === "/" ? "https://example.test/" : `https://example.test${entry.path}`
+  );
+  assert.deepEqual(locs.sort(), expected.sort());
+  assert.match(sitemap.text, /<lastmod>2026-12-02<\/lastmod>/);
+
   const titles = new Set();
-  const h1s = new Set();
   const metas = new Set();
+  const h1s = new Set();
+  for (const loc of locs) {
+    const pathname = new URL(loc).pathname.replace(/\/$/, "") || "/";
+    const { res, text } = await get(pathname);
+    assert.equal(res.status, 200, pathname);
+    assert.equal(res.headers.get("cache-control"), HTML_CACHE_CONTROL, pathname);
+    const title = text.match(/<title>([^<]+)<\/title>/)[1];
+    const h1Matches = [...text.matchAll(/<h1>([^<]+)<\/h1>/g)];
+    assert.equal(h1Matches.length, 1, `H1 count on ${pathname}`);
+    const h1 = h1Matches[0][1];
+    const meta = text.match(/<meta name="description" content="([^"]+)"/)[1];
+    const canonical = text.match(/<link rel="canonical" href="([^"]+)"/)[1];
+    assert.equal(canonical, loc, pathname);
+    assert.match(text, /hreflang="en-GB"/);
+    assert.match(text, /og:image:alt/);
+    assert.ok(!titles.has(title), `duplicate title ${title}`);
+    assert.ok(!metas.has(meta), `duplicate meta ${meta}`);
+    assert.ok(!h1s.has(h1), `duplicate h1 ${h1}`);
+    titles.add(title);
+    metas.add(meta);
+    h1s.add(h1);
+    const doc = parseLd(text);
+    assert.equal(doc["@context"], "https://schema.org");
+    assert.ok(Array.isArray(doc["@graph"]));
+    const blob = JSON.stringify(doc);
+    assert.doesNotMatch(blob, /aggregateRating/);
+    assert.doesNotMatch(blob, /"review"/);
+    assert.doesNotMatch(blob, /"telephone"/);
+    assert.doesNotMatch(blob, /SearchAction/);
+    jsonLd(pathname, cfg);
+  }
+});
+
+test("generated pages have unique intros and keep the quote form", async () => {
   const intros = new Set();
   for (const page of allSeoPages()) {
     const { res, text } = await get(page.path);
     assert.equal(res.status, 200, page.path);
-    const title = text.match(/<title>([^<]+)<\/title>/)[1];
-    const h1 = text.match(/<h1>([^<]+)<\/h1>/)[1];
-    const meta = text.match(/<meta name="description" content="([^"]+)"/)[1];
-    assert.equal(title, page.title);
-    assert.equal(h1, page.h1);
-    assert.ok(!titles.has(title), `duplicate title ${title}`);
-    assert.ok(!h1s.has(h1), `duplicate h1 ${h1}`);
-    assert.ok(!metas.has(meta), `duplicate meta ${meta}`);
-    titles.add(title);
-    h1s.add(h1);
-    metas.add(meta);
     intros.add(page.intro);
     assert.doesNotMatch(text, /\u2014/);
     assert.match(text, /id="quote"/);
     assert.match(text, /Step 1 of 3: from and to/);
     assert.doesNotMatch(text, /href="tel:/);
     assert.doesNotMatch(text, /href="mailto:/);
+    const related = [...text.matchAll(/<section class="related">[\s\S]*?<\/section>/g)];
+    assert.ok(related.length, `related missing on ${page.path}`);
+    const hrefs = [...related[0][0].matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]);
+    assert.ok(hrefs.length >= 6, `${page.path} related ${hrefs.length}`);
+    assert.ok(hrefs.length <= 10, `${page.path} related ${hrefs.length}`);
   }
   assert.equal(intros.size, allSeoPages().length);
 });
@@ -114,42 +183,75 @@ test("location intros stay unique after swapping the city name", () => {
   assert.equal(new Set(stems).size, stems.length);
 });
 
-test("each generated page serves FAQPage, Service and BreadcrumbList JSON-LD", async () => {
-  for (const page of allSeoPages()) {
-    const { text } = await get(page.path);
-    const doc = parseLd(text);
-    const types = doc["@graph"].flatMap((n) => (Array.isArray(n["@type"]) ? n["@type"] : [n["@type"]]));
-    assert.ok(types.includes("FAQPage"), `FAQPage missing on ${page.path}`);
-    assert.ok(types.includes("Service"), `Service missing on ${page.path}`);
-    assert.ok(types.includes("BreadcrumbList"), `BreadcrumbList missing on ${page.path}`);
-    const service = doc["@graph"].find((n) => n["@type"] === "Service");
-    const faq = doc["@graph"].find((n) => n["@type"] === "FAQPage");
-    const crumbs = doc["@graph"].find((n) => n["@type"] === "BreadcrumbList");
-    assert.equal(service.name, page.serviceName);
-    assert.ok(!service.aggregateRating);
-    assert.ok(!service.review);
-    assert.ok(faq.mainEntity.length >= 3);
-    assert.equal(crumbs.itemListElement[0].item, "https://example.test/");
-    assert.equal(crumbs.itemListElement[1].item, `https://example.test${page.path}`);
-    jsonLd(page.path, cfg);
-  }
+test("JSON-LD types match page kind, with 3-level breadcrumbs on inner pages", async () => {
+  const loc = parseLd((await get("/locations/leicester")).text);
+  const locTypes = graphTypes(loc);
+  assert.ok(locTypes.includes("Service"));
+  assert.ok(locTypes.includes("FAQPage"));
+  assert.ok(locTypes.includes("BreadcrumbList"));
+  const locCrumbs = loc["@graph"].find((n) => n["@type"] === "BreadcrumbList").itemListElement;
+  assert.equal(locCrumbs.length, 3);
+  assert.equal(locCrumbs[1].item, "https://example.test/locations");
+  assert.equal(locCrumbs[2].item, "https://example.test/locations/leicester");
+
+  const service = parseLd((await get("/services/urgent-same-day-courier")).text);
+  assert.ok(graphTypes(service).includes("Service"));
+  const serviceCrumbs = service["@graph"].find((n) => n["@type"] === "BreadcrumbList").itemListElement;
+  assert.equal(serviceCrumbs.length, 3);
+  assert.equal(serviceCrumbs[1].item, "https://example.test/services");
+
+  const guide = parseLd((await get("/guides/what-affects-a-same-day-courier-quote")).text);
+  const guideTypes = graphTypes(guide);
+  assert.ok(guideTypes.includes("Article"));
+  assert.ok(guideTypes.includes("BlogPosting"));
+  assert.ok(guideTypes.includes("FAQPage"));
+  assert.ok(!guideTypes.includes("Service"));
+  const article = guide["@graph"].find((n) => Array.isArray(n["@type"]) && n["@type"].includes("BlogPosting"));
+  assert.equal(article.author.name, "Same Day Courier");
+  assert.ok(article.datePublished);
+  assert.ok(article.dateModified);
+  const guideCrumbs = guide["@graph"].find((n) => n["@type"] === "BreadcrumbList").itemListElement;
+  assert.equal(guideCrumbs.length, 3);
+  assert.equal(guideCrumbs[1].item, "https://example.test/guides");
+
+  const route = parseLd((await get("/routes/leicester-to-london")).text);
+  assert.ok(graphTypes(route).includes("Service"));
+  const routeCrumbs = route["@graph"].find((n) => n["@type"] === "BreadcrumbList").itemListElement;
+  assert.equal(routeCrumbs.length, 3);
+  assert.equal(routeCrumbs[1].item, "https://example.test/routes");
+
+  const hub = parseLd((await get("/locations")).text);
+  assert.ok(graphTypes(hub).includes("CollectionPage"));
+  assert.ok(!graphTypes(hub).includes("Service"));
 });
 
-test("sitemap and llms.txt list generated pages", async () => {
+test("sitemap and llms.txt list hubs, services, locations, routes and guides", async () => {
   const sitemap = await get("/sitemap.xml");
   const llms = await get("/llms.txt");
   assert.equal(sitemap.res.status, 200);
   assert.match(sitemap.text, /https:\/\/example.test\/locations\/leicester/);
-  assert.match(sitemap.text, /https:\/\/example.test\/services\/same-day-van-courier/);
+  assert.match(sitemap.text, /https:\/\/example.test\/services\/urgent-same-day-courier/);
   assert.match(sitemap.text, /https:\/\/example.test\/guides\/how-much-does-a-same-day-courier-cost/);
+  assert.match(sitemap.text, /https:\/\/example.test\/routes\/leicester-to-london/);
+  assert.match(sitemap.text, /https:\/\/example.test\/locations</);
+  assert.match(sitemap.text, /https:\/\/example.test\/services</);
+  assert.match(sitemap.text, /https:\/\/example.test\/guides</);
+  assert.match(sitemap.text, /https:\/\/example.test\/routes</);
   for (const page of allSeoPages()) {
     assert.match(sitemap.text, new RegExp(`https://example.test${page.path}`));
   }
   assert.match(llms.text, /only contact path/);
+  assert.match(llms.text, /## Hubs/);
+  assert.match(llms.text, /## Services/);
+  assert.match(llms.text, /## Locations/);
+  assert.match(llms.text, /## Routes/);
+  assert.match(llms.text, /## Guides/);
   assert.match(llms.text, /\/locations\/leicester/);
+  assert.match(llms.text, /\/routes\/leicester-to-london/);
   assert.doesNotMatch(llms.text, /Use the phone and email published/);
   assert.doesNotMatch(sitemap.text, /\/group/);
   assert.doesNotMatch(llms.text, /Onarvo Group/);
+  assert.doesNotMatch(llms.text, /\u2014/);
 });
 
 test("courier pages do not publish phone, email or click-to-call", async () => {
@@ -163,4 +265,39 @@ test("courier pages do not publish phone, email or click-to-call", async () => {
     assert.doesNotMatch(text, /Onarvo Group/, path);
     assert.doesNotMatch(text, /href="\/group"/, path);
   }
+});
+
+test("verification metas appear only when env values are set", async () => {
+  const { text: plain } = await get("/");
+  assert.doesNotMatch(plain, /google-site-verification/);
+  assert.doesNotMatch(plain, /msvalidate\.01/);
+
+  const withKeys = createApp({
+    config: { ...cfg, googleSiteVerification: "google-token", bingSiteVerification: "bing-token" },
+    sendEmail: async () => ({ ok: true }),
+  });
+  await new Promise((resolve) => withKeys.listen(0, "127.0.0.1", resolve));
+  const keyedBase = `http://127.0.0.1:${withKeys.address().port}`;
+  try {
+    const html = await (await fetch(keyedBase + "/")).text();
+    assert.match(html, /<meta name="google-site-verification" content="google-token"/);
+    assert.match(html, /<meta name="msvalidate.01" content="bing-token"/);
+    const loc = await (await fetch(keyedBase + "/locations/leicester")).text();
+    assert.match(loc, /google-site-verification/);
+  } finally {
+    await new Promise((resolve) => withKeys.close(resolve));
+  }
+});
+
+test("favicon.ico is served", async () => {
+  const res = await fetch(base + "/favicon.ico");
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get("content-type"), /icon|octet-stream/);
+});
+
+test("quote API is not given the public HTML cache policy", async () => {
+  const res = await fetch(base + "/api/quote", { method: "GET" });
+  assert.equal(res.status, 405);
+  const cache = res.headers.get("cache-control") || "";
+  assert.doesNotMatch(cache, /stale-while-revalidate/);
 });

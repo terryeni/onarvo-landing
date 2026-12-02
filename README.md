@@ -37,7 +37,7 @@ This repo is now a small Node.js 22 app:
 4. Start command: `npm start`
 5. Port: `8080` (the app also honours `$PORT` and listens on `0.0.0.0`)
 
-Static files live in `public/`. `server.js` serves them, generates location/service/guide pages from `lib/` data, and handles `POST /api/quote`.
+Static files live in `public/`. `server.js` serves them, generates location, service, route and guide pages from `lib/` data, and handles `POST /api/quote`. Public HTML is cached with `Cache-Control: public, max-age=300, stale-while-revalidate=86400`. `/api/quote` is not cached.
 
 ## Run locally
 
@@ -70,6 +70,8 @@ Set these for a real public site:
 | `COMPANY_NUMBER` | Default `17040899`. |
 | `REGISTERED_ADDRESS` | Registered office. Default is the published Stratford-upon-Avon office. |
 | `SEND_CUSTOMER_CONFIRMATION` | `true` to email the customer a short acknowledgement. Default `false`. |
+| `GOOGLE_SITE_VERIFICATION` | Optional. When set, pages include `<meta name="google-site-verification">`. |
+| `BING_SITE_VERIFICATION` | Optional. When set, pages include `<meta name="msvalidate.01">`. |
 | `PORT` | Injected by Miragano. Default `8080`. |
 
 ## Placeholders that still need real values

@@ -49,9 +49,12 @@ function parseLd(html) {
 test("home page uses the courier brand, not Onarvo, in title and OG", async () => {
   const { res, text } = await get("/");
   assert.equal(res.status, 200);
-  assert.match(text, /<title>Same Day Courier/);
+  assert.match(text, /<title>Same Day Courier Leicester \| Urgent same-day delivery UK<\/title>/);
+  assert.match(text, /<h1>Same-day courier from Leicester<\/h1>/);
   assert.match(text, /Need it moved today\?/);
   assert.match(text, /og:site_name" content="Same Day Courier"/);
+  assert.match(text, /og:image:alt/);
+  assert.match(text, /hreflang="en-GB"/);
   assert.doesNotMatch(text, /<title>[^<]*Onarvo/);
   assert.doesNotMatch(text, /og:site_name" content="Onarvo/);
   assert.match(text, /operated by Onarvo Ltd \(company no\. 17040899\), registered in England and Wales/);
@@ -62,6 +65,7 @@ test("JSON-LD names the brand and uses Onarvo Ltd only as legalName / parent", a
   const { text } = await get("/");
   const doc = parseLd(text);
   const org = doc["@graph"].find((n) => n["@type"] === "Organization" && n.name === "Same Day Courier");
+  const website = doc["@graph"].find((n) => n["@type"] === "WebSite");
   const local = doc["@graph"].find((n) => Array.isArray(n["@type"]) && n["@type"].includes("CourierService"));
   const faq = doc["@graph"].find((n) => n["@type"] === "FAQPage");
   const crumbs = doc["@graph"].find((n) => n["@type"] === "BreadcrumbList");
@@ -69,9 +73,15 @@ test("JSON-LD names the brand and uses Onarvo Ltd only as legalName / parent", a
   const parent = doc["@graph"].find((n) => n.legalName === "Onarvo Ltd" && n.name === "Onarvo Ltd");
   assert.ok(org);
   assert.equal(org.legalName, "Onarvo Ltd");
+  assert.ok(org.logo);
+  assert.ok(website);
+  assert.equal(website.url, "https://example.test");
+  assert.ok(!JSON.stringify(doc).includes("SearchAction"));
   assert.ok(local);
   assert.equal(local.name, "Same Day Courier");
+  assert.ok(local.logo);
   assert.ok(!local.streetAddress);
+  assert.ok(!local.telephone);
   assert.ok(!local.aggregateRating);
   assert.ok(!local.review);
   assert.ok(faq.mainEntity.length >= 4);
@@ -84,9 +94,10 @@ test("JSON-LD names the brand and uses Onarvo Ltd only as legalName / parent", a
 test("jsonLd helper matches served markup types", () => {
   const doc = jsonLd("/", cfg);
   const types = doc["@graph"].flatMap((n) => (Array.isArray(n["@type"]) ? n["@type"] : [n["@type"]]));
-  for (const needed of ["Organization", "LocalBusiness", "CourierService", "Service", "FAQPage", "BreadcrumbList"]) {
+  for (const needed of ["WebSite", "Organization", "LocalBusiness", "CourierService", "Service", "FAQPage", "BreadcrumbList"]) {
     assert.ok(types.includes(needed), `missing ${needed}`);
   }
+  assert.ok(!types.includes("SearchAction"));
 });
 
 test("robots allow major AI crawlers and llms.txt describes the service", async () => {
@@ -116,9 +127,13 @@ test("home is courier-only and does not show Onarvo Group", async () => {
   assert.doesNotMatch(home.text, /Digital Garage/);
   assert.doesNotMatch(home.text, /WILD Axis/);
   assert.doesNotMatch(home.text, /href="\/group"/);
-  assert.match(home.text, /href="\/#services"/);
-  assert.match(home.text, /href="\/#locations"/);
-  assert.match(home.text, /href="\/#guides"/);
+  assert.match(home.text, /id="services"/);
+  assert.match(home.text, /id="locations"/);
+  assert.match(home.text, /id="guides"/);
+  assert.match(home.text, /href="\/services"/);
+  assert.match(home.text, /href="\/locations"/);
+  assert.match(home.text, /href="\/guides"/);
+  assert.match(home.text, /href="\/routes"/);
 });
 
 test("retired group and supply-chain URLs 301 to home", async () => {

@@ -6,7 +6,7 @@ import { loadConfig } from "./config.js";
 import { tokensFor } from "./lib/seo.js";
 import { replaceTokens } from "./lib/html.js";
 import { getSeoPage, normalizePath } from "./lib/pages.js";
-import { llmsTxt, renderSeoPage, sitemapXml } from "./lib/render.js";
+import { HTML_CACHE_CONTROL, llmsTxt, renderSeoPage, sitemapXml } from "./lib/render.js";
 import { validateQuote, newQuoteId } from "./lib/quote.js";
 import { sendQuoteEmails } from "./lib/mail.js";
 import { clientIp, createRateLimiter } from "./lib/rate-limit.js";
@@ -195,7 +195,10 @@ export function createApp({ config = loadConfig(), sendEmail, limiter = createRa
       if (TEMPLATE_FILES.has(ext) || pagePath) {
         const raw = await fs.readFile(filePath, "utf8");
         const html = replaceTokens(raw, tokensFor(pagePath || "/", config));
-        send(res, 200, html, { "Content-Type": type, "Cache-Control": ext === ".html" ? "no-cache" : "public, max-age=300" });
+        send(res, 200, html, {
+          "Content-Type": type,
+          "Cache-Control": ext === ".html" ? HTML_CACHE_CONTROL : "public, max-age=300",
+        });
         return;
       }
       const buf = await fs.readFile(filePath);
@@ -236,7 +239,7 @@ export function createApp({ config = loadConfig(), sendEmail, limiter = createRa
       if (seoPage) {
         send(res, 200, renderSeoPage(seoPage, config), {
           "Content-Type": "text/html; charset=utf-8",
-          "Cache-Control": "no-cache",
+          "Cache-Control": HTML_CACHE_CONTROL,
         });
         return;
       }
