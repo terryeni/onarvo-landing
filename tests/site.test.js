@@ -56,7 +56,7 @@ test("home page uses the courier brand, not Onarvo, in title and OG", async () =
   assert.match(text, /og:site_name" content="Same Day Courier"/);
   assert.doesNotMatch(text, /<title>[^<]*Onarvo/);
   assert.doesNotMatch(text, /og:site_name" content="Onarvo/);
-  assert.match(text, /trading name of Onarvo Ltd/);
+  assert.match(text, /operated by Onarvo Ltd \(company no\. 17040899\), registered in England and Wales/);
   assert.doesNotMatch(text, /\u2014/);
 });
 
@@ -119,9 +119,8 @@ test("group page keeps Onarvo Group content and is not in primary nav on home", 
 test("privacy and terms name the legal operator", async () => {
   const privacy = await get("/privacy");
   const terms = await get("/terms");
-  assert.match(privacy.text, /Onarvo Ltd/);
-  assert.match(privacy.text, /17040899/);
-  assert.match(terms.text, /registered in England and Wales/);
+  assert.match(privacy.text, /operated by Onarvo Ltd \(company no\. 17040899\), registered in England and Wales/);
+  assert.match(terms.text, /operated by Onarvo Ltd \(company no\. 17040899\), registered in England and Wales/);
 });
 
 test("copy files do not contain em dashes", () => {
