@@ -32,15 +32,21 @@ const TYPES = {
 const PAGES = new Map([
   ["/", { file: "index.html", path: "/" }],
   ["/index.html", { file: "index.html", path: "/" }],
-  ["/group", { file: "group/index.html", path: "/group" }],
-  ["/group/", { file: "group/index.html", path: "/group" }],
-  ["/group/index.html", { file: "group/index.html", path: "/group" }],
   ["/privacy", { file: "privacy/index.html", path: "/privacy" }],
   ["/privacy/", { file: "privacy/index.html", path: "/privacy" }],
   ["/privacy/index.html", { file: "privacy/index.html", path: "/privacy" }],
   ["/terms", { file: "terms/index.html", path: "/terms" }],
   ["/terms/", { file: "terms/index.html", path: "/terms" }],
   ["/terms/index.html", { file: "terms/index.html", path: "/terms" }],
+]);
+
+const REDIRECTS = new Map([
+  ["/group", "/"],
+  ["/group/", "/"],
+  ["/group/index.html", "/"],
+  ["/supply-chain-payment-plan", "/"],
+  ["/supply-chain-payment-plan.html", "/"],
+  ["/supply-chain-payment-plan.pdf", "/"],
 ]);
 
 const TEMPLATE_FILES = new Set([".html", ".txt", ".xml"]);
@@ -211,6 +217,11 @@ export function createApp({ config = loadConfig(), sendEmail, limiter = createRa
       }
       if (urlPath === "/health") {
         json(res, 200, { ok: true });
+        return;
+      }
+      const redirectTo = REDIRECTS.get(urlPath);
+      if (redirectTo) {
+        send(res, 301, "", { Location: redirectTo, "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=86400" });
         return;
       }
       if (urlPath === "/sitemap.xml") {

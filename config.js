@@ -2,7 +2,7 @@
  * Single site config for the courier product.
  *
  * Swap the customer-facing brand by setting BRAND_NAME (or the default below).
- * Do not put the group name in brandName, titles, OG tags or JSON-LD "name".
+ * Do not put Onarvo in brandName, titles, OG tags or JSON-LD "name".
  * Legal operator details stay in `legal` and are shown only in the footer,
  * privacy, terms, and JSON-LD legalName / parentOrganization.
  *
@@ -18,6 +18,16 @@ function trimSlash(url) {
 function env(name, fallback = "") {
   const value = process.env[name];
   return value == null || value === "" ? fallback : value;
+}
+
+export function parseQuoteToEmails(value) {
+  if (Array.isArray(value)) {
+    return value.map((item) => String(item).trim()).filter(Boolean);
+  }
+  return String(value ?? "")
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
 }
 
 export function loadConfig(overrides = {}) {
@@ -48,14 +58,17 @@ export function loadConfig(overrides = {}) {
       registeredAddress,
     },
     quote: {
-      toEmail: env("QUOTE_TO_EMAIL"),
       fromEmail: env("QUOTE_FROM_EMAIL"),
       sendCustomerConfirmation: env("SEND_CUSTOMER_CONFIRMATION", "false") === "true",
     },
     resendApiKey: env("RESEND_API_KEY"),
   };
 
-  return { ...config, ...overrides };
+  const merged = { ...config, ...overrides };
+  const quote = { ...config.quote, ...(overrides.quote || {}) };
+  quote.toEmails = parseQuoteToEmails(quote.toEmails ?? quote.toEmail ?? env("QUOTE_TO_EMAIL"));
+  merged.quote = quote;
+  return merged;
 }
 
 export function publicConfig(config) {

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { loadConfig } from "../config.js";
+import { loadConfig, parseQuoteToEmails } from "../config.js";
 import { validateQuote, quoteEmail } from "../lib/quote.js";
 import { sendQuoteEmails } from "../lib/mail.js";
 import { createRateLimiter } from "../lib/rate-limit.js";
@@ -80,9 +80,49 @@ test("sends ops email via Resend and skips customer confirmation by default", as
   });
   assert.equal(result.ok, true);
   assert.equal(calls.length, 1);
-  assert.equal(calls[0].to, "ops@example.test");
+  assert.deepEqual(calls[0].to, ["ops@example.test"]);
   assert.equal(calls[0].replyTo, "alex@example.com");
   assert.equal(calls[0].idempotencyKey, "quote-request/job-1");
+});
+
+test("QUOTE_TO_EMAIL parses one address", () => {
+  assert.deepEqual(parseQuoteToEmails("ops@example.test"), ["ops@example.test"]);
+  const cfg = loadConfig({ quote: { toEmail: "ops@example.test", fromEmail: "quotes@example.test" } });
+  assert.deepEqual(cfg.quote.toEmails, ["ops@example.test"]);
+});
+
+test("QUOTE_TO_EMAIL parses comma-separated addresses", () => {
+  assert.deepEqual(parseQuoteToEmails(" ops@example.test , desk@example.test,, "), [
+    "ops@example.test",
+    "desk@example.test",
+  ]);
+  const cfg = loadConfig({
+    quote: { toEmail: "ops@example.test, desk@example.test", fromEmail: "quotes@example.test" },
+  });
+  assert.deepEqual(cfg.quote.toEmails, ["ops@example.test", "desk@example.test"]);
+});
+
+test("ops email is sent to every comma-separated QUOTE_TO_EMAIL recipient", async () => {
+  const calls = [];
+  const send = async (payload) => {
+    calls.push(payload);
+    return { ok: true, id: "msg_multi" };
+  };
+  const parsed = validateQuote(valid);
+  const result = await sendQuoteEmails({
+    config: config({
+      quote: {
+        toEmail: "ops@example.test, desk@example.test",
+        fromEmail: "quotes@example.test",
+        sendCustomerConfirmation: false,
+      },
+    }),
+    data: parsed.data,
+    id: "job-multi",
+    send,
+  });
+  assert.equal(result.ok, true);
+  assert.deepEqual(calls[0].to, ["ops@example.test", "desk@example.test"]);
 });
 
 test("customer confirmation is behind a flag that defaults off", async () => {

@@ -97,7 +97,7 @@
 
   <hr class="sec-rule" />
 
-  <section class="wrap" id="coverage">
+  <section class="wrap" id="locations">
     <p class="eyebrow">Coverage</p>
     <h2>Leicester base, UK-wide same-day.</h2>
     <p class="lead">{{AREA_SUMMARY}} Same-day in each town still depends on collection time and a free vehicle.</p>
@@ -114,10 +114,12 @@
     <ul class="link-list link-list-wrap">
       {{SERVICE_LINKS}}
     </ul>
-    <p class="lead stack-md">Guides:</p>
-    <ul class="link-list">
-      {{GUIDE_LINKS}}
-    </ul>
+    <div id="guides">
+      <p class="lead stack-md">Guides:</p>
+      <ul class="link-list">
+        {{GUIDE_LINKS}}
+      </ul>
+    </div>
   </section>
 
   <hr class="sec-rule" />
@@ -134,14 +136,9 @@
 <footer class="site-footer">
   <div class="wrap foot">
     <div class="legal">
-      <p><strong>{{BRAND_NAME}}</strong> is operated by {{LEGAL_NAME}} (company no. {{COMPANY_NUMBER}}), registered in {{JURISDICTION}}. Registered office: {{REGISTERED_ADDRESS}}.</p>
+      {{FOOTER_LEGAL}}
     </div>
-    <nav class="foot-links" aria-label="Footer">
-      <a href="#quote">Get a quote</a>
-      <a href="/privacy">Privacy</a>
-      <a href="/terms">Terms</a>
-      <a href="/group">Group</a>
-    </nav>
+    {{FOOTER_NAV}}
   </div>
 </footer>
 

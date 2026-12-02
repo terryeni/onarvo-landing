@@ -168,18 +168,6 @@ legend { padding: 0 6px; font-size: 13px; font-weight: 600; }
 .prose h2 { font-size: 22px; margin-top: 28px; }
 .tiles, .steps { margin-bottom: 8px; }
 
-.two-engines { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 42px; }
-.engine { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
-.engine-label { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
-.ventures { display: grid; gap: 18px; margin-top: 44px; }
-.venture { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 28px; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: start; }
-.v-type { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 10px; color: var(--muted); }
-.v-name { font-size: 21px; font-weight: 800; }
-.v-tag { display: inline-flex; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; margin-left: 10px; background: rgba(61,214,140,.1); border: 1px solid rgba(61,214,140,.3); color: #3DD68C; }
-.v-desc { font-size: 15.5px; color: var(--muted); margin-top: 12px; max-width: 58ch; }
-.v-facts { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
-.v-fact { font-size: 13px; color: var(--muted); background: var(--panel2); border: 1px solid var(--line); padding: 5px 12px; border-radius: 8px; }
-.v-link { white-space: nowrap; font-size: 13.5px; font-weight: 600; border: 1px solid var(--line); padding: 10px 16px; border-radius: 10px; text-align: center; text-decoration: none; }
 .fineprint { margin-top: 12px; color: var(--muted); font-size: 12.5px; }
 .fineprint a { color: var(--text); }
 
@@ -236,7 +224,7 @@ details p { color: var(--muted); padding-bottom: 14px; }
 .success-panel h2 { margin-bottom: 8px; }
 
 @media (max-width: 900px) {
-  .hero-grid, .steps, .tiles, .tiles-3, .grid-2, .two-engines, .venture { grid-template-columns: 1fr; }
+  .hero-grid, .steps, .tiles, .tiles-3, .grid-2 { grid-template-columns: 1fr; }
   .nav-links { display: none; }
   .nav-actions .btn-secondary { display: none; }
   .nav-actions .btn { padding: 10px 12px; font-size: 13px; white-space: nowrap; }

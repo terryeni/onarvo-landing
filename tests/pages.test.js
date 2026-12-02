@@ -148,6 +148,8 @@ test("sitemap and llms.txt list generated pages", async () => {
   assert.match(llms.text, /only contact path/);
   assert.match(llms.text, /\/locations\/leicester/);
   assert.doesNotMatch(llms.text, /Use the phone and email published/);
+  assert.doesNotMatch(sitemap.text, /\/group/);
+  assert.doesNotMatch(llms.text, /Onarvo Group/);
 });
 
 test("courier pages do not publish phone, email or click-to-call", async () => {
@@ -158,5 +160,7 @@ test("courier pages do not publish phone, email or click-to-call", async () => {
     assert.doesNotMatch(text, /Call us/, path);
     assert.doesNotMatch(text, /0116 000 0000/, path);
     assert.doesNotMatch(text, /hello@example.test/, path);
+    assert.doesNotMatch(text, /Onarvo Group/, path);
+    assert.doesNotMatch(text, /href="\/group"/, path);
   }
 });

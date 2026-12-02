@@ -100,20 +100,40 @@ test("robots allow major AI crawlers and llms.txt describes the service", async 
   assert.match(llms.text, /Same Day Courier is a UK same-day courier/);
   assert.match(llms.text, /Leicester/);
   const sitemap = await get("/sitemap.xml");
-  assert.match(sitemap.text, /https:\/\/example.test\/group/);
+  assert.doesNotMatch(sitemap.text, /\/group/);
+  assert.doesNotMatch(sitemap.text, /supply-chain-payment-plan/);
+  assert.doesNotMatch(llms.text, /\/group/);
 });
 
-test("group page keeps Onarvo Group content and is not in the home header", async () => {
+test("home is courier-only and does not show Onarvo Group", async () => {
   const home = await get("/");
   const header = home.text.split("<header")[1].split("</header>")[0];
   assert.doesNotMatch(header, /Onarvo/);
   assert.doesNotMatch(home.text, /Call us/);
   assert.match(home.text, /Step 1 of 3: from and to/);
-  const group = await get("/group");
-  assert.equal(group.res.status, 200);
-  assert.match(group.text, /Software and services, built to last/);
-  assert.match(group.text, /Onarvo Group/);
-  assert.doesNotMatch(group.text, /\u2014/);
+  assert.doesNotMatch(home.text, /Onarvo Group/);
+  assert.doesNotMatch(home.text, /Loaditude/);
+  assert.doesNotMatch(home.text, /Digital Garage/);
+  assert.doesNotMatch(home.text, /WILD Axis/);
+  assert.doesNotMatch(home.text, /href="\/group"/);
+  assert.match(home.text, /href="\/#services"/);
+  assert.match(home.text, /href="\/#locations"/);
+  assert.match(home.text, /href="\/#guides"/);
+});
+
+test("retired group and supply-chain URLs 301 to home", async () => {
+  for (const path of [
+    "/group",
+    "/group/",
+    "/group/index.html",
+    "/supply-chain-payment-plan",
+    "/supply-chain-payment-plan.html",
+    "/supply-chain-payment-plan.pdf",
+  ]) {
+    const res = await fetch(base + path, { redirect: "manual" });
+    assert.equal(res.status, 301, path);
+    assert.equal(res.headers.get("location"), "/", path);
+  }
 });
 
 test("privacy and terms name the legal operator", async () => {

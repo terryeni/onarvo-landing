@@ -2,7 +2,7 @@
 
 Conversion-focused same-day courier website. A customer who needs something moved today fills in a quote request, and the request is emailed to operations.
 
-The product host is `https://samedaycourier.miragano.app`. The previous static Onarvo Group page is kept at `/group`.
+The product host is `https://samedaycourier.miragano.app`. This site is the Same Day Courier product only.
 
 ## Brand
 
@@ -56,7 +56,7 @@ Required for quotes to send:
 | Name | Purpose |
 | --- | --- |
 | `RESEND_API_KEY` | Resend API key. Never commit it. |
-| `QUOTE_TO_EMAIL` | Inbox that receives every quote. |
+| `QUOTE_TO_EMAIL` | Inbox that receives every quote. One address, or several separated by commas. |
 | `QUOTE_FROM_EMAIL` | Verified Resend from address, `Name <email@domain>` or `email@domain`. |
 
 Set these for a real public site:
