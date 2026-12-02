@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0B0C10"/>
+  <circle cx="1020" cy="-40" r="380" fill="#F5C14A" fill-opacity="0.12"/>
+  <circle cx="80" cy="640" r="280" fill="#2A7FED" fill-opacity="0.08"/>
+  <text x="80" y="140" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="32" fill="#F5C14A">Same-day courier</text>
+  <text x="80" y="300" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="72" fill="#F4F4F2">Need it moved today?</text>
+  <text x="80" y="390" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="32" fill="#8B8D97">Leicester, East Midlands and UK-wide same-day.</text>
+  <text x="80" y="540" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="28" fill="#EEEEF2">Get a quote. We reply by email.</text>
+</svg>

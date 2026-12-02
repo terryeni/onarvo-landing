@@ -1,33 +1,49 @@
-# Status: onarvo-landing
+# Status: same-day courier site
 
-Last updated: 9 Nov 2026
+Last updated: 2 Dec 2026
 
 ## What this is
 
-Public landing page for Onarvo Group (onarvo.com, per the repo description). Single static HTML page with corporate governance documents.
+Customer-facing same-day courier site for Same Day Courier, a standalone product brand operated by Onarvo Ltd. Quote requests are emailed through Resend. There is no Onarvo Group or portfolio content on this site.
+
+Canonical host: `https://samedaycourier.miragano.app`.
 
 ## Current state
 
-**Active.** Published Supply Chain Payment Procedure and Action Plan (9 Nov 2026).
+**Live from this branch** at `samedaycourier.miragano.app`. Courier landing page with a three-step quote form, generated location, service, route and guide pages, hub indexes, quote API, and SEO/AEO assets. Group and supply-chain pages have been removed; old URLs 301 to `/`.
+
+## Page counts
+
+- Home, privacy, terms
+- Hubs: `/locations`, `/services`, `/guides`, `/routes`
+- 30 location pages
+- 10 service pages (including urgent same-day courier)
+- 12 corridor pages under `/routes/`
+- 17 guides (800 to 1,200 words)
 
 ## Recent activity
 
-- 2026-11-09 - Published: Supply Chain Payment Procedure and Action Plan v1.0 (adopted 9 Nov 2026)
-- 2026-06-21 - Launch: static landing page for onarvo.com
+- 2026-12-02 - On-site SEO / AEO / GEO: thicker unique copy, 15+ guides, hubs, corridor pages, 3-level breadcrumbs, related links, WebSite/Article schema, verification metas, HTML cache, favicon.ico, sitemap and llms.txt.
+- 2026-12-02 - Removed Onarvo Group, portfolio and supply-chain pages. Old `/group` and supply-chain URLs 301 to `/`. `QUOTE_TO_EMAIL` accepts comma-separated recipients.
+- 2026-12-02 - Multi-step quote form above the fold, no public phone or email, generated SEO pages for towns, services and guides, default host `samedaycourier.miragano.app`.
+- 2026-12-02 - Rebuild as a conversion-focused same-day courier site with server-side quote email, JSON-LD and `/llms.txt`.
+- 2026-06-21 - Launch: static landing page for onarvo.com / onarvo.group.
 
 ## Open work
 
-In progress: Publishing supply chain payment plan as required for public procurement compliance.
+- Keep Miragano App env vars set: `RESEND_API_KEY`, `QUOTE_TO_EMAIL` (one address or a comma-separated list), `QUOTE_FROM_EMAIL`.
+- Set `TRADING_ADDRESS` when a Leicester street address is ready.
+- Set `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` when Search Console / Bing tokens are issued. Empty means those meta tags are omitted.
 
 ## Stack and how to run
 
-- Static HTML (`index.html`) with favicons, OG image, sitemap and robots.txt. No build step.
-- `vercel.json` is present. GitHub Pages is not enabled.
-- Run by opening `index.html`, or deploy as a static site.
+- Node.js 22, no framework. `server.js` serves `public/`, generates SEO pages from `lib/` data, and handles `POST /api/quote`.
+- `npm test` (node:test, Resend mocked). `npm start` listens on `0.0.0.0:$PORT`.
+- Config: `config.js` plus env vars documented in README.md.
 
-## Known gaps and next steps
+## Hosting note
 
-Unknown - owner to confirm. No README, so the live host and domain setup are not documented in the repo.
+This repo matched the live HTML at `onarvo-landing.miragano.app` byte-for-byte before the courier rebuild. The product should now be served at `samedaycourier.miragano.app` as a Node 22 app. Quotes need the App runtime described in the README.
 
 ## Owner
 
