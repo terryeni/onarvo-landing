@@ -18,6 +18,9 @@ const cfg = loadConfig({
   },
   quote: { toEmail: "ops@example.test", fromEmail: "quotes@example.test", sendCustomerConfirmation: false },
   resendApiKey: "re_test",
+  // Not read from the environment: the host sets real codes in production.
+  googleSiteVerification: "",
+  bingSiteVerification: "",
 });
 
 let server;

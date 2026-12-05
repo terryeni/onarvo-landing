@@ -23,6 +23,7 @@ Canonical host: `https://samedaycourier.miragano.app`.
 
 ## Recent activity
 
+- 2026-12-05 - Tests no longer read `GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION` from the environment, so the Miragano build passes when real codes are set.
 - 2026-12-02 - On-site SEO / AEO / GEO: thicker unique copy, 15+ guides, hubs, corridor pages, 3-level breadcrumbs, related links, WebSite/Article schema, verification metas, HTML cache, favicon.ico, sitemap and llms.txt.
 - 2026-12-02 - Removed Onarvo Group, portfolio and supply-chain pages. Old `/group` and supply-chain URLs 301 to `/`. `QUOTE_TO_EMAIL` accepts comma-separated recipients.
 - 2026-12-02 - Multi-step quote form above the fold, no public phone or email, generated SEO pages for towns, services and guides, default host `samedaycourier.miragano.app`.
