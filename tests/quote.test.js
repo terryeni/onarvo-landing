@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { loadConfig, parseQuoteToEmails } from "../config.js";
+import { quoteSubmitEvent } from "../lib/gtm.js";
 import { validateQuote, quoteEmail } from "../lib/quote.js";
 import { sendQuoteEmails } from "../lib/mail.js";
 import { createRateLimiter } from "../lib/rate-limit.js";
@@ -227,6 +231,27 @@ test("failed send asks the customer to retry and does not mention phone or email
   } finally {
     await new Promise((resolve) => app.close(resolve));
   }
+});
+
+test("quote_submit dataLayer event has postcodes and item type, not personal data", () => {
+  const event = quoteSubmitEvent(valid);
+  assert.equal(event.event, "quote_submit");
+  assert.equal(event.collection_postcode, "LE1 5XY");
+  assert.equal(event.delivery_postcode, "NG1 2AB");
+  assert.equal(event.item_type, "documents");
+  assert.equal(event.weight_band, "up_to_10");
+  assert.equal(event.when_needed, "asap");
+  assert.equal(Object.prototype.hasOwnProperty.call(event, "email"), false);
+  assert.equal(Object.prototype.hasOwnProperty.call(event, "phone"), false);
+  assert.equal(Object.prototype.hasOwnProperty.call(event, "name"), false);
+  assert.doesNotMatch(JSON.stringify(event), /alex@example.com/);
+  assert.doesNotMatch(JSON.stringify(event), /07123456789/);
+
+  const source = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "../public/js/site.js"), "utf8");
+  assert.match(source, /event:\s*"quote_submit"/);
+  assert.match(source, /window\.dataLayer\.push/);
+  assert.doesNotMatch(source, /dataLayer\.push\([\s\S]*email/);
+  assert.doesNotMatch(source, /dataLayer\.push\([\s\S]*phone/);
 });
 
 test("honeypot POST looks successful and does not email", async () => {

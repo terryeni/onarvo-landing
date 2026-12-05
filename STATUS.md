@@ -1,6 +1,6 @@
 # Status: same-day courier site
 
-Last updated: 2 Dec 2026
+Last updated: 5 Dec 2026
 
 ## What this is
 
@@ -23,6 +23,7 @@ Canonical host: `https://samedaycourier.miragano.app`.
 
 ## Recent activity
 
+- 2026-12-05 - Installed Google Tag Manager container `GTM-KTV32RG5` site-wide (head snippet plus noscript iframe). Successful quote sends push a `quote_submit` dataLayer event with postcodes and item type only, not email or phone. CSP allows googletagmanager.com, google-analytics.com and googleadservices.com.
 - 2026-12-05 - Tests no longer read `GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION` from the environment, so the Miragano build passes when real codes are set.
 - 2026-12-02 - On-site SEO / AEO / GEO: thicker unique copy, 15+ guides, hubs, corridor pages, 3-level breadcrumbs, related links, WebSite/Article schema, verification metas, HTML cache, favicon.ico, sitemap and llms.txt.
 - 2026-12-02 - Removed Onarvo Group, portfolio and supply-chain pages. Old `/group` and supply-chain URLs 301 to `/`. `QUOTE_TO_EMAIL` accepts comma-separated recipients.

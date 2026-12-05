@@ -304,3 +304,29 @@ test("quote API is not given the public HTML cache policy", async () => {
   const cache = res.headers.get("cache-control") || "";
   assert.doesNotMatch(cache, /stale-while-revalidate/);
 });
+
+function assertGtmOnce(text, path) {
+  const ids = text.match(/GTM-KTV32RG5/g) || [];
+  assert.equal(ids.length, 2, `GTM id count on ${path}`);
+  const loaders = text.match(/googletagmanager\.com\/gtm\.js\?id=/g) || [];
+  assert.equal(loaders.length, 1, `gtm.js loader count on ${path}`);
+  const noscript = text.match(/googletagmanager\.com\/ns\.html\?id=GTM-KTV32RG5/g) || [];
+  assert.equal(noscript.length, 1, `GTM noscript count on ${path}`);
+  const head = text.split("</head>")[0];
+  const body = text.split(/<body[^>]*>/)[1] || "";
+  assert.match(head, /dataLayer','GTM-KTV32RG5'\)/, path);
+  assert.match(body.slice(0, 500), /ns\.html\?id=GTM-KTV32RG5/, path);
+}
+
+test("GTM-KTV32RG5 is installed once on home, generated, legal and 404 pages", async () => {
+  for (const path of ["/", "/privacy", "/terms", "/locations/leicester", "/guides/how-much-does-a-same-day-courier-cost", "/missing-page"]) {
+    const { res, text } = await get(path);
+    assert.ok(res.status === 200 || res.status === 404, path);
+    assertGtmOnce(text, path);
+    const csp = res.headers.get("content-security-policy") || "";
+    assert.match(csp, /googletagmanager\.com/);
+    assert.match(csp, /google-analytics\.com/);
+    assert.match(csp, /googleadservices\.com/);
+    assert.match(csp, /frame-src https:\/\/www\.googletagmanager\.com/);
+  }
+});

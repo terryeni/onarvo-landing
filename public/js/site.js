@@ -198,6 +198,15 @@
           }
           return;
         }
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: "quote_submit",
+          collection_postcode: data.collectionPostcode || "",
+          delivery_postcode: data.deliveryPostcode || "",
+          item_type: data.itemType || "",
+          weight_band: data.weightBand || "",
+          when_needed: data.whenNeeded || "",
+        });
         form.hidden = true;
         const done = document.getElementById("quote-success");
         if (done) done.hidden = false;
