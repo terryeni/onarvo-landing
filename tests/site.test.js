@@ -139,6 +139,16 @@ test("home is courier-only and does not show Onarvo Group", async () => {
   assert.match(home.text, /href="\/routes"/);
 });
 
+test("legacy Leicester URL 301s to the location page", async () => {
+  for (const path of ["/leicester/same-day", "/leicester/same-day/"]) {
+    const res = await fetch(base + path, { redirect: "manual" });
+    assert.equal(res.status, 301, path);
+    assert.equal(res.headers.get("location"), "/locations/leicester", path);
+  }
+  const page = await get("/locations/leicester");
+  assert.equal(page.res.status, 200);
+});
+
 test("retired group and supply-chain URLs 301 to home", async () => {
   for (const path of [
     "/group",
@@ -157,8 +167,17 @@ test("retired group and supply-chain URLs 301 to home", async () => {
 test("privacy and terms name the legal operator", async () => {
   const privacy = await get("/privacy");
   const terms = await get("/terms");
+  const cookies = await get("/cookies");
   assert.match(privacy.text, /operated by Onarvo Ltd \(company no\. 17040899\), registered in England and Wales/);
+  assert.match(privacy.text, /Google Tag Manager and Google Ads/);
+  assert.match(privacy.text, /href="\/cookies"/);
   assert.match(terms.text, /operated by Onarvo Ltd \(company no\. 17040899\), registered in England and Wales/);
+  assert.equal(cookies.res.status, 200);
+  assert.match(cookies.text, /<h1>Cookie policy<\/h1>/);
+  assert.match(cookies.text, /sdc_consent/);
+  assert.match(cookies.text, /_gcl_au/);
+  assert.match(cookies.text, /policies\.google\.com\/privacy/);
+  assert.match(cookies.text, /Cookie settings/);
 });
 
 test("copy files do not contain em dashes", () => {

@@ -235,6 +235,45 @@ details p { color: var(--muted); padding-bottom: 14px; }
 }
 .sticky-cta .btn { flex: 1; }
 
+html:not(.js) .form-step[hidden] { display: block !important; }
+
+.cookie-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+}
+.cookie-banner-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.cookie-copy { flex: 1; min-width: 16rem; color: var(--muted); font-size: 14px; }
+.cookie-title { color: var(--text); font-weight: 700; margin-bottom: 6px; }
+.cookie-actions { display: flex; gap: 10px; flex: 0 0 auto; }
+.cookie-btn { min-width: 7.5rem; }
+body.cookie-open { padding-bottom: 8rem; }
+body.cookie-open .sticky-cta { display: none !important; }
+.cookie-settings-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.cookie-settings-link:hover { color: var(--text); }
+
 .success-panel { text-align: left; }
 .success-panel h2 { margin-bottom: 8px; }
 
@@ -252,4 +291,7 @@ details p { color: var(--muted); padding-bottom: 14px; }
   .progress li { flex-direction: column; align-items: flex-start; gap: 4px; }
   .sticky-cta { display: flex; }
   .sticky-cta.is-hidden { display: none; }
+  .cookie-actions { width: 100%; }
+  .cookie-btn { flex: 1; }
+  body.cookie-open { padding-bottom: 14rem; }
 }

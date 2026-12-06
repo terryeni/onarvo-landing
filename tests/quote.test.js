@@ -250,8 +250,10 @@ test("quote_submit dataLayer event has postcodes and item type, not personal dat
   const source = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "../public/js/site.js"), "utf8");
   assert.match(source, /event:\s*"quote_submit"/);
   assert.match(source, /window\.dataLayer\.push/);
-  assert.doesNotMatch(source, /dataLayer\.push\([\s\S]*email/);
-  assert.doesNotMatch(source, /dataLayer\.push\([\s\S]*phone/);
+  const submitPush = source.match(/event:\s*"quote_submit"[\s\S]{0,400}/)[0];
+  assert.doesNotMatch(submitPush, /email/);
+  assert.doesNotMatch(submitPush, /phone/);
+  assert.match(source, /!payload\.spam/);
 });
 
 test("honeypot POST looks successful and does not email", async () => {
@@ -272,7 +274,54 @@ test("honeypot POST looks successful and does not email", async () => {
       body: JSON.stringify({ ...valid, website: "bot" }),
     });
     assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.ok, true);
+    assert.equal(body.spam, true);
     assert.equal(sent.length, 0);
+  } finally {
+    await new Promise((resolve) => app.close(resolve));
+  }
+});
+
+test("POST /api/quote accepts application/x-www-form-urlencoded", async () => {
+  const sent = [];
+  const app = createApp({
+    config: config(),
+    sendEmail: async (payload) => {
+      sent.push(payload);
+      return { ok: true };
+    },
+  });
+  await new Promise((resolve) => app.listen(0, "127.0.0.1", resolve));
+  const { port } = app.address();
+  try {
+    const jsonRes = await fetch(`http://127.0.0.1:${port}/api/quote`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+        Accept: "application/json",
+      },
+      body: new URLSearchParams(valid).toString(),
+    });
+    assert.equal(jsonRes.status, 200);
+    const jsonBody = await jsonRes.json();
+    assert.equal(jsonBody.ok, true);
+    assert.equal(jsonBody.spam, undefined);
+    assert.equal(sent.length, 1);
+
+    const htmlRes = await fetch(`http://127.0.0.1:${port}/api/quote`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+        Accept: "text/html",
+      },
+      body: new URLSearchParams(valid).toString(),
+    });
+    assert.equal(htmlRes.status, 200);
+    assert.match(htmlRes.headers.get("content-type"), /text\/html/);
+    const html = await htmlRes.text();
+    assert.match(html, /Thanks\. We have your quote request/);
+    assert.equal(sent.length, 2);
   } finally {
     await new Promise((resolve) => app.close(resolve));
   }

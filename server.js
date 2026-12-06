@@ -7,7 +7,7 @@ import { tokensFor } from "./lib/seo.js";
 import { replaceTokens } from "./lib/html.js";
 import { getSeoPage, normalizePath } from "./lib/pages.js";
 import { HTML_CACHE_CONTROL, llmsTxt, renderSeoPage, sitemapXml } from "./lib/render.js";
-import { validateQuote, newQuoteId } from "./lib/quote.js";
+import { validateQuote, newQuoteId, quoteThanksHtml, quoteFormErrorHtml } from "./lib/quote.js";
 import { sendQuoteEmails } from "./lib/mail.js";
 import { clientIp, createRateLimiter } from "./lib/rate-limit.js";
 
@@ -35,6 +35,9 @@ const PAGES = new Map([
   ["/privacy", { file: "privacy/index.html", path: "/privacy" }],
   ["/privacy/", { file: "privacy/index.html", path: "/privacy" }],
   ["/privacy/index.html", { file: "privacy/index.html", path: "/privacy" }],
+  ["/cookies", { file: "cookies/index.html", path: "/cookies" }],
+  ["/cookies/", { file: "cookies/index.html", path: "/cookies" }],
+  ["/cookies/index.html", { file: "cookies/index.html", path: "/cookies" }],
   ["/terms", { file: "terms/index.html", path: "/terms" }],
   ["/terms/", { file: "terms/index.html", path: "/terms" }],
   ["/terms/index.html", { file: "terms/index.html", path: "/terms" }],
@@ -47,17 +50,19 @@ const REDIRECTS = new Map([
   ["/supply-chain-payment-plan", "/"],
   ["/supply-chain-payment-plan.html", "/"],
   ["/supply-chain-payment-plan.pdf", "/"],
+  ["/leicester/same-day", "/locations/leicester"],
+  ["/leicester/same-day/", "/locations/leicester"],
 ]);
 
 const TEMPLATE_FILES = new Set([".html", ".txt", ".xml"]);
 
 export const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://www.google.com https://www.google.co.uk https://googleads.g.doubleclick.net",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://www.google.com https://www.google.co.uk https://googleads.g.doubleclick.net",
-  "connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://analytics.google.com https://region1.google-analytics.com https://stats.g.doubleclick.net https://www.google.com https://googleads.g.doubleclick.net",
-  "frame-src https://www.googletagmanager.com",
+  "img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://www.google.com https://www.google.co.uk https://googleads.g.doubleclick.net https://ad.doubleclick.net",
+  "connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://analytics.google.com https://region1.google-analytics.com https://stats.g.doubleclick.net https://www.google.com https://www.google.co.uk https://googleads.g.doubleclick.net https://ad.doubleclick.net",
+  "frame-src https://www.googletagmanager.com https://www.google.com https://www.google.co.uk https://googleads.g.doubleclick.net",
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
@@ -85,6 +90,48 @@ function send(res, status, body, headers = {}) {
 
 function json(res, status, body, extra = {}) {
   send(res, status, body, { "Content-Type": "application/json; charset=utf-8", ...extra });
+}
+
+export function prefersJson(req) {
+  const accept = String(req.headers.accept || "").toLowerCase();
+  const type = String(req.headers["content-type"] || "").toLowerCase();
+  if (accept.includes("application/json")) return true;
+  if (type.includes("application/json")) return true;
+  if (type.includes("application/x-www-form-urlencoded")) return false;
+  if (accept.includes("text/html")) return false;
+  return true;
+}
+
+export function parseQuoteBody(raw, contentType) {
+  const type = String(contentType || "").toLowerCase();
+  const text = String(raw || "").trim();
+  if (!text) return {};
+  if (type.includes("application/x-www-form-urlencoded")) {
+    return Object.fromEntries(new URLSearchParams(text));
+  }
+  if (type.includes("application/json") || text.startsWith("{") || text.startsWith("[")) {
+    return JSON.parse(text);
+  }
+  if (text.includes("=")) {
+    return Object.fromEntries(new URLSearchParams(text));
+  }
+  return JSON.parse(text);
+}
+
+function replyQuote(req, res, status, payload, extra = {}) {
+  if (prefersJson(req)) {
+    json(res, status, payload, extra);
+    return;
+  }
+  const html =
+    payload.ok
+      ? quoteThanksHtml()
+      : quoteFormErrorHtml(payload.error || "Please check the form and try again.");
+  send(res, payload.ok ? 200 : status, html, {
+    "Content-Type": "text/html; charset=utf-8",
+    "Cache-Control": "no-store",
+    ...extra,
+  });
 }
 
 async function readBody(req) {
@@ -133,25 +180,31 @@ export function createApp({ config = loadConfig(), sendEmail, limiter = createRa
 
     let body;
     try {
-      body = raw ? JSON.parse(raw) : {};
+      body = parseQuoteBody(raw, req.headers["content-type"]);
     } catch {
-      json(res, 400, { ok: false, error: "Send the quote as JSON." });
+      replyQuote(req, res, 400, { ok: false, error: "Send the quote as JSON or a form post." });
       return;
     }
 
     const result = validateQuote(body);
     if (result.honeypot) {
-      json(res, 200, { ok: true });
+      replyQuote(req, res, 200, { ok: true, spam: true });
       return;
     }
     if (!result.ok) {
-      json(res, 400, { ok: false, error: "Please check the highlighted fields.", errors: result.errors });
+      replyQuote(req, res, 400, { ok: false, error: "Please check the highlighted fields.", errors: result.errors });
       return;
     }
 
     const limit = limiter.check(ip);
     if (!limit.ok) {
-      json(res, 429, { ok: false, error: "Too many quote requests. Your details are still here. Wait a few minutes and try sending again." }, { "Retry-After": String(limit.retryAfterSec) });
+      replyQuote(
+        req,
+        res,
+        429,
+        { ok: false, error: "Too many quote requests. Your details are still here. Wait a few minutes and try sending again." },
+        { "Retry-After": String(limit.retryAfterSec) }
+      );
       return;
     }
 
@@ -161,14 +214,14 @@ export function createApp({ config = loadConfig(), sendEmail, limiter = createRa
       : await sendQuoteEmails({ config, data: result.data, id, fetchImpl });
 
     if (!mail.ok) {
-      json(res, 502, {
+      replyQuote(req, res, 502, {
         ok: false,
         error: "We could not send that just now. Your details are still here. Try sending again.",
       });
       return;
     }
 
-    json(res, 200, { ok: true, warning: mail.warning || undefined });
+    replyQuote(req, res, 200, { ok: true, warning: mail.warning || undefined });
   }
 
   async function serveFile(req, res, urlPath) {

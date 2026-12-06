@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+{{GTM_HEAD}}
+<title>{{PAGE_TITLE}}</title>
+<meta name="description" content="{{META_DESCRIPTION}}" />
+<link rel="canonical" href="{{CANONICAL}}" />
+{{HREFLANG}}
+<meta name="theme-color" content="#0B0C10" />
+{{VERIFICATION}}
+<meta property="og:type" content="{{OG_TYPE}}" />
+<meta property="og:title" content="{{OG_TITLE}}" />
+<meta property="og:description" content="{{OG_DESCRIPTION}}" />
+<meta property="og:url" content="{{OG_URL}}" />
+<meta property="og:image" content="{{OG_IMAGE}}" />
+<meta property="og:image:alt" content="{{OG_IMAGE_ALT}}" />
+<meta property="og:locale" content="en_GB" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="stylesheet" href="/css/site.css" />
+<script type="application/ld+json">{{JSON_LD}}</script>
+</head>
+<body>
+{{GTM_NOSCRIPT}}
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="nav-row">
+    <a class="brand" href="/">{{BRAND_NAME}}</a>
+    <a class="btn btn-primary" href="/#quote">Get a quote</a>
+  </div>
+</header>
+<main id="main" class="wrap page prose">
+  <p class="eyebrow">Cookies</p>
+  <h1>Cookie policy</h1>
+  <p class="lead">This page lists the cookies used on {{BRAND_NAME}}. {{BRAND_NAME}} is operated by {{LEGAL_NAME}} (company no. {{COMPANY_NUMBER}}), registered in {{JURISDICTION}}.</p>
+
+  <section>
+    <h2>Your choice</h2>
+    <p>A banner on every page asks you to accept or reject non-essential cookies. Accept and Reject have equal weight. We store that choice for six months. You can change it at any time with <button type="button" class="text-link cookie-settings-link" data-cookie-settings>Cookie settings</button>, which reopens the banner.</p>
+  </section>
+  <section>
+    <h2>Consent cookie</h2>
+    <p>Name: <code>sdc_consent</code>. First-party, set by this website. Value is <code>granted</code> or <code>denied</code>. Purpose: remember whether you accepted or rejected advertising and analytics cookies, so we do not ask on every visit. Lifetime: six months. We also keep a copy in localStorage with the same name and lifetime. This cookie is set when you choose Accept or Reject. It is not an advertising cookie.</p>
+  </section>
+  <section>
+    <h2>Google Tag Manager and Google Ads</h2>
+    <p>If you accept, we load advertising and analytics cookies through Google Tag Manager for conversion tracking and remarketing. Google Ads may set cookies such as <code>_gcl_au</code>, and Google may set its own cookies on google.com, googletagmanager.com, googleads.g.doubleclick.net and related Google domains.</p>
+    <p>Purpose: measure whether a quote request came from an ad, and (if you accept) show more relevant ads. These cookies are set only after you press Accept. If you reject, Google Consent Mode keeps storage denied. Tag Manager still loads so cookieless pings can work, but advertising cookies are not set.</p>
+    <p>Google is a processor for this advertising measurement. Google's privacy policy: <a href="https://policies.google.com/privacy" rel="noopener noreferrer">https://policies.google.com/privacy</a>.</p>
+  </section>
+  <section>
+    <h2>What we do not use cookies for</h2>
+    <p>The quote form itself does not need advertising cookies. Sending a quote, and the <code>quote_submit</code> event we use to record a successful request, work whether you accept or reject.</p>
+  </section>
+  <section>
+    <h2>How to change your choice</h2>
+    <p>Use Cookie settings in the footer on any page, or the button above. You can also delete <code>sdc_consent</code> in your browser. After six months we ask again.</p>
+  </section>
+  <section>
+    <h2>More about personal data</h2>
+    <p>How we use quote details is in the <a href="/privacy">privacy notice</a>. Operator: {{LEGAL_NAME}}, company no. {{COMPANY_NUMBER}}, registered in {{JURISDICTION}}. Registered office: {{REGISTERED_ADDRESS}}.</p>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div class="legal">{{FOOTER_LEGAL}}</div>
+    {{FOOTER_NAV}}
+  </div>
+</footer>
+{{COOKIE_BANNER}}
+<script src="/js/site.js"></script>
+</body>
+</html>

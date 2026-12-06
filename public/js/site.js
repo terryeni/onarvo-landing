@@ -1,4 +1,81 @@
 (function () {
+  document.documentElement.classList.add("js");
+
+  const banner = document.getElementById("cookie-banner");
+  if (banner) {
+    const cookieName = "sdc_consent";
+    const maxAge = 60 * 60 * 24 * 182;
+
+    function readChoice() {
+      try {
+        const match = document.cookie.match(/(?:^|; )sdc_consent=(granted|denied)/);
+        if (match) return match[1];
+        return localStorage.getItem(cookieName);
+      } catch {
+        return null;
+      }
+    }
+
+    function writeChoice(value) {
+      const secure = location.protocol === "https:" ? "; Secure" : "";
+      document.cookie = `${cookieName}=${value}; Path=/; Max-Age=${maxAge}; SameSite=Lax${secure}`;
+      try {
+        localStorage.setItem(cookieName, value);
+      } catch {
+        /* ignore */
+      }
+    }
+
+    function applyConsent(value) {
+      const ads = value === "granted" ? "granted" : "denied";
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+      const send = typeof window.gtag === "function" ? window.gtag : gtag;
+      window.gtag = send;
+      send("consent", "update", {
+        ad_storage: ads,
+        ad_user_data: ads,
+        ad_personalization: ads,
+        analytics_storage: ads,
+      });
+    }
+
+    function hideBanner() {
+      banner.hidden = true;
+      document.body.classList.remove("cookie-open");
+    }
+
+    function showBanner() {
+      banner.hidden = false;
+      document.body.classList.add("cookie-open");
+    }
+
+    function choose(value) {
+      writeChoice(value);
+      applyConsent(value);
+      hideBanner();
+    }
+
+    document.addEventListener("click", (event) => {
+      if (event.target.closest("[data-cookie-accept]")) {
+        event.preventDefault();
+        choose("granted");
+      } else if (event.target.closest("[data-cookie-reject]")) {
+        event.preventDefault();
+        choose("denied");
+      } else if (event.target.closest("[data-cookie-settings]")) {
+        event.preventDefault();
+        showBanner();
+      }
+    });
+
+    const existing = readChoice();
+    if (existing === "granted" || existing === "denied") hideBanner();
+    else showBanner();
+  }
+
   const form = document.getElementById("quote-form");
   const status = document.getElementById("form-status");
   const sticky = document.querySelector(".sticky-cta");
@@ -198,15 +275,17 @@
           }
           return;
         }
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({
-          event: "quote_submit",
-          collection_postcode: data.collectionPostcode || "",
-          delivery_postcode: data.deliveryPostcode || "",
-          item_type: data.itemType || "",
-          weight_band: data.weightBand || "",
-          when_needed: data.whenNeeded || "",
-        });
+        if (!payload.spam) {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            event: "quote_submit",
+            collection_postcode: data.collectionPostcode || "",
+            delivery_postcode: data.deliveryPostcode || "",
+            item_type: data.itemType || "",
+            weight_band: data.weightBand || "",
+            when_needed: data.whenNeeded || "",
+          });
+        }
         form.hidden = true;
         const done = document.getElementById("quote-success");
         if (done) done.hidden = false;

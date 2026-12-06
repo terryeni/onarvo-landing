@@ -53,7 +53,7 @@ function graphTypes(doc) {
 }
 
 function courierPaths() {
-  return ["/", "/privacy", "/terms", ...allSeoPages().map((page) => page.path)];
+  return ["/", "/privacy", "/cookies", "/terms", ...allSeoPages().map((page) => page.path)];
 }
 
 test("default SITE_URL is the courier host", () => {
@@ -240,6 +240,7 @@ test("sitemap and llms.txt list hubs, services, locations, routes and guides", a
   assert.match(sitemap.text, /https:\/\/example.test\/services</);
   assert.match(sitemap.text, /https:\/\/example.test\/guides</);
   assert.match(sitemap.text, /https:\/\/example.test\/routes</);
+  assert.match(sitemap.text, /https:\/\/example.test\/cookies</);
   for (const page of allSeoPages()) {
     assert.match(sitemap.text, new RegExp(`https://example.test${page.path}`));
   }
@@ -314,12 +315,26 @@ function assertGtmOnce(text, path) {
   assert.equal(noscript.length, 1, `GTM noscript count on ${path}`);
   const head = text.split("</head>")[0];
   const body = text.split(/<body[^>]*>/)[1] || "";
+  assert.match(head, /gtag\('consent', 'default'/, path);
+  assert.match(head, /'ad_storage': 'denied'/, path);
+  assert.match(head, /'ad_user_data': 'denied'/, path);
+  assert.match(head, /'ad_personalization': 'denied'/, path);
+  assert.match(head, /'analytics_storage': 'denied'/, path);
+  assert.match(head, /'functionality_storage': 'granted'/, path);
+  assert.match(head, /'security_storage': 'granted'/, path);
+  assert.match(head, /'wait_for_update': 500/, path);
+  assert.ok(head.indexOf("gtag('consent', 'default'") < head.indexOf("gtm.js?id="), `consent default before GTM on ${path}`);
   assert.match(head, /dataLayer','GTM-KTV32RG5'\)/, path);
   assert.match(body.slice(0, 500), /ns\.html\?id=GTM-KTV32RG5/, path);
+  assert.match(text, /id="cookie-banner"/, path);
+  assert.match(text, /data-cookie-accept/, path);
+  assert.match(text, /data-cookie-reject/, path);
+  assert.match(text, /href="\/cookies"/, path);
+  assert.match(text, /data-cookie-settings/, path);
 }
 
 test("GTM-KTV32RG5 is installed once on home, generated, legal and 404 pages", async () => {
-  for (const path of ["/", "/privacy", "/terms", "/locations/leicester", "/guides/how-much-does-a-same-day-courier-cost", "/missing-page"]) {
+  for (const path of ["/", "/privacy", "/cookies", "/terms", "/locations/leicester", "/guides/how-much-does-a-same-day-courier-cost", "/missing-page"]) {
     const { res, text } = await get(path);
     assert.ok(res.status === 200 || res.status === 404, path);
     assertGtmOnce(text, path);
@@ -327,6 +342,19 @@ test("GTM-KTV32RG5 is installed once on home, generated, legal and 404 pages", a
     assert.match(csp, /googletagmanager\.com/);
     assert.match(csp, /google-analytics\.com/);
     assert.match(csp, /googleadservices\.com/);
-    assert.match(csp, /frame-src https:\/\/www\.googletagmanager\.com/);
+    assert.match(csp, /connect-src[^;]*https:\/\/www\.google\.com/);
+    assert.match(csp, /connect-src[^;]*https:\/\/www\.google\.co\.uk/);
+    assert.match(csp, /connect-src[^;]*https:\/\/ad\.doubleclick\.net/);
+    assert.match(csp, /connect-src[^;]*https:\/\/googleads\.g\.doubleclick\.net/);
+    assert.match(csp, /img-src[^;]*https:\/\/www\.google\.com/);
+    assert.match(csp, /img-src[^;]*https:\/\/www\.google\.co\.uk/);
+    assert.match(csp, /img-src[^;]*https:\/\/ad\.doubleclick\.net/);
+    assert.match(csp, /img-src[^;]*https:\/\/googleads\.g\.doubleclick\.net/);
+    assert.match(csp, /script-src[^;]*https:\/\/www\.google\.com/);
+    assert.match(csp, /script-src[^;]*https:\/\/www\.google\.co\.uk/);
+    assert.match(csp, /frame-src[^;]*https:\/\/www\.googletagmanager\.com/);
+    assert.match(csp, /frame-src[^;]*https:\/\/www\.google\.com/);
+    assert.match(csp, /frame-src[^;]*https:\/\/www\.google\.co\.uk/);
+    assert.match(csp, /frame-src[^;]*https:\/\/googleads\.g\.doubleclick\.net/);
   }
 });
