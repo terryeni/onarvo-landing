@@ -1,6 +1,6 @@
 # Same Day Courier handover
 
-Last updated: 7 Dec 2026 (SEO at scale added in section 4a). Previous: 6 Dec 2026, 23:42 UK (Europe/London)
+Last updated: 7 Dec 2026 (SEO at scale in section 4a; instant price, book and pay in section 12). Previous: 6 Dec 2026, 23:42 UK (Europe/London)
 Written by Alex (Group CTO) for Terry.
 
 This note is a factual record of the Same Day Courier product as it stood on the evening of 6 Dec 2026. It does not invent work, and it does not include secrets, passwords, API keys, or payment card numbers.
@@ -193,6 +193,16 @@ Optional Search Console and Bing site-verification env vars are still empty, so 
 - 6 Dec 2026, later: Google Ads campaign "SDC Leicester Search" optimised (see section 6). Advertiser verification completed and the account was taken off the pause. Ad preview confirmed the ad was showing. Twice-daily ads monitoring was set at 9:00 AM and 4:00 PM UK after Terry asked for twice-a-day tracking.
 - 6 Dec 2026, evening: GitHub repo renamed from `terryeni/onarvo-landing` to `terryeni/same-day-courier`. The old URL redirects. Description set to "Same Day Courier marketing and quote site". No Miragano project change and no redeploy.
 
-## 12. Owner and contacts
+## 12. Instant price, book and pay (7 Dec 2026)
+
+Terry decided on 7 Dec 2026 that the site must work as a courier business in its own right: instant price, book and pay by card, and every paid job covered automatically through the supply partner. Built on branch `feat/instant-booking` (PR open against `main`, not merged, not deployed). Details and env vars are in `README.md` under "Instant price, book and pay".
+
+- Off until configured. With no partner key the form behaves exactly as before. With a partner key but no Stripe, database or callback secret, it shows instant prices and still sends the emailed quote.
+- Customer price is the top of the partner's fair band x 1.25, rounded up to the next 50p, plus VAT at 20%. The book now price paid to cover a job starts at the middle of the band and never goes above customer price excl VAT x 0.9.
+- Storage is Postgres (`DATABASE_URL`), because Miragano apps have no persistent disk.
+- Customer emails come from the courier brand and never name the partner or the carrier firm.
+- Booking terms on `/terms` are a draft for Terry's solicitor (see STATUS.md, open work).
+
+## 13. Owner and contacts
 
 Owner: Terry Enigbonjaiye (`terryeni`). Technical direction: Alex, Group CTO. Coding on this repo has been done by Cursor cloud agents and reviewed by Alex. Do not send external messages or change ad spend without Terry's yes.

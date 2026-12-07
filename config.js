@@ -62,6 +62,34 @@ export function loadConfig(overrides = {}) {
       sendCustomerConfirmation: env("SEND_CUSTOMER_CONFIRMATION", "false") === "true",
     },
     resendApiKey: env("RESEND_API_KEY"),
+    // Goods in transit liability limit per booking, shown in the booking terms. Draft: solicitor to confirm.
+    liabilityLimit: env("SDC_LIABILITY_LIMIT", "£500"),
+    // Instant price, book and pay, and cover through the supply partner.
+    // Every part switches itself off when its keys are missing; see bookingReady().
+    booking: {
+      hbApiUrl: trimSlash(env("HB_API_URL")),
+      hbApiKey: env("HB_API_KEY"),
+      hbWebhookSecret: env("HB_WEBHOOK_SECRET"),
+      stripeSecretKey: env("SDC_STRIPE_SECRET_KEY"),
+      stripeWebhookSecret: env("SDC_STRIPE_WEBHOOK_SECRET"),
+      databaseUrl: env("DATABASE_URL"),
+      // Signs the price a customer was shown and the links in their emails.
+      // Falls back to a value derived from the Stripe key so it is never empty when booking is on.
+      linkSecret: env("SDC_LINK_SECRET"),
+      sameDayCutoff: env("SDC_SAME_DAY_CUTOFF", "14:00"),
+      todayByMinHours: Number(env("SDC_TODAY_BY_MIN_HOURS", "3")),
+      priceCacheMinutes: Math.max(30, Number(env("SDC_PRICE_CACHE_MINUTES", "30"))),
+      markup: Number(env("SDC_MARKUP", "1.25")),
+      marginFloor: Number(env("SDC_MARGIN_FLOOR", "0.9")),
+      vatRate: Number(env("SDC_VAT_RATE", "0.2")),
+      firstStepMinutes: Number(env("SDC_COVER_FIRST_STEP_MINUTES", "20")),
+      stepMinutes: Number(env("SDC_COVER_STEP_MINUTES", "20")),
+      steps: Number(env("SDC_COVER_STEPS", "3")),
+      sameDayCoverCutoffMinutes: Number(env("SDC_COVER_CUTOFF_MINUTES", "90")),
+      scheduledFirstStepMinutes: Number(env("SDC_SCHEDULED_FIRST_STEP_MINUTES", "120")),
+      scheduledStepMinutes: Number(env("SDC_SCHEDULED_STEP_MINUTES", "120")),
+      scheduledCoverCutoffMinutes: Number(env("SDC_SCHEDULED_COVER_CUTOFF_MINUTES", "480")),
+    },
     googleSiteVerification: env("GOOGLE_SITE_VERIFICATION"),
     bingSiteVerification: env("BING_SITE_VERIFICATION"),
   };
@@ -70,7 +98,34 @@ export function loadConfig(overrides = {}) {
   const quote = { ...config.quote, ...(overrides.quote || {}) };
   quote.toEmails = parseQuoteToEmails(quote.toEmails ?? quote.toEmail ?? env("QUOTE_TO_EMAIL"));
   merged.quote = quote;
+  merged.booking = { ...config.booking, ...(overrides.booking || {}) };
   return merged;
+}
+
+/** The instant price needs the partner price endpoint. */
+export function instantPriceReady(config) {
+  const b = config.booking || {};
+  return Boolean(b.hbApiUrl && b.hbApiKey);
+}
+
+/**
+ * Book and pay switches on only when everything a paid job depends on is set:
+ * the courier brand's own Stripe account, a database for bookings, the partner
+ * API to cover the job, its callback secret, and Resend to tell the customer.
+ * Anything missing and the site stays on the emailed quote.
+ */
+export function bookingReady(config) {
+  const b = config.booking || {};
+  return Boolean(
+    instantPriceReady(config) &&
+      b.hbWebhookSecret &&
+      b.stripeSecretKey &&
+      b.stripeWebhookSecret &&
+      b.databaseUrl &&
+      config.resendApiKey &&
+      config.quote?.fromEmail &&
+      config.quote?.toEmails?.length
+  );
 }
 
 export function publicConfig(config) {

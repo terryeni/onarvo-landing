@@ -37,7 +37,7 @@ This repo is now a small Node.js 22 app:
 4. Start command: `npm start`
 5. Port: `8080` (the app also honours `$PORT` and listens on `0.0.0.0`)
 
-Static files live in `public/`. `server.js` serves them, generates location, service, route and guide pages from `lib/` data, and handles `POST /api/quote`. Public HTML is cached with `Cache-Control: public, max-age=300, stale-while-revalidate=86400`. `/api/quote` is not cached.
+Static files live in `public/`. `server.js` serves them, generates location, service, route and guide pages from `lib/` data, and handles `POST /api/quote`, plus the booking routes below (`/api/price`, `/api/booking`, `/api/stripe/webhook`, `/api/hb/webhook`, `/booking/<ref>`). Public HTML is cached with `Cache-Control: public, max-age=300, stale-while-revalidate=86400`. `/api/quote` is not cached.
 
 ## Run locally
 
@@ -73,6 +73,39 @@ Set these for a real public site:
 | `GOOGLE_SITE_VERIFICATION` | Optional. When set, pages include `<meta name="google-site-verification">`. |
 | `BING_SITE_VERIFICATION` | Optional. When set, pages include `<meta name="msvalidate.01">`. |
 | `PORT` | Injected by Miragano. Default `8080`. |
+
+## Instant price, book and pay (off until configured)
+
+Each part switches itself on only when its keys are set, so the live site keeps working as the emailed quote until everything is in place.
+
+1. **Instant price.** After postcodes, item, weight band, vehicle and when, `POST /api/price` asks the supply partner's price endpoint (`lib/hb.js`) for the fair band and shows the customer `high x 1.25`, rounded up to the next 50p, excl VAT, plus VAT at 20%. Prices are cached in memory per route, vehicle and when bucket for at least 30 minutes. Only the browser calls it, after step 2, so page renders and crawlers never reach the partner. Instant prices only for a collection in the East Midlands (the towns `lib/data/locations-*.js` puts in that region, mapped to postcode areas in `lib/pricing.js`), small van, SWB or LWB, and same day work only before the cut off (2pm by default). Otherwise the form says "We'll send your price within 15 minutes" and sends the emailed quote; after the cut off it offers to price the job for tomorrow.
+2. **Book and pay.** "Book at this price" collects addresses, a contact at each end, the goods and references, then opens a Stripe Checkout Session on the courier brand's own Stripe account for exactly the price shown (signed into a token, held 30 minutes). 3D Secure is requested on every card. Payment methods are the account's dynamic ones, so Pay by Bank appears once it is switched on in that Stripe dashboard.
+3. **Cover.** On `checkout.session.completed` the booking is confirmed (emails to the customer and `QUOTE_TO_EMAIL`) and posted to the partner as a book now load at the middle of the fair band. If nobody takes it, a worker inside `server.js` (one indexed query a minute) raises the price at 20, 40 and 60 minutes, never above customer price excl VAT x 0.9, alerts `QUOTE_TO_EMAIL` before the last step, and at 90 minutes after payment withdraws the load, refunds in full through Stripe and emails the customer an apology. The plan is stored with the booking, so restarts and deploys do not lose it.
+4. **Partner callbacks** (`POST /api/hb/webhook`, signed with `HB_WEBHOOK_SECRET`): booked, collected, delivered with POD, cancelled, tracking link. The customer is emailed at booked (with the tracking link), collected and delivered (with the POD, served through `/booking/<ref>/pod` on our own domain), always as the courier brand.
+5. **Customer page:** `/booking/<ref>?t=<token>`, linked from the emails and the Stripe success redirect. Private, `no-store`, `noindex`.
+
+### Storage
+
+Bookings live in Postgres (`DATABASE_URL`). Miragano apps get no persistent disk: each deploy is a fresh checkout and the old and new versions run side by side while one takes over, so a SQLite file would be lost on every deploy. Any Postgres 14+ works (Quotura when it is live). The app creates its one table (`sdc_bookings`) on start. It refuses a `prisma.io` host. Tests use the in-memory store; `TEST_DATABASE_URL=postgres://localhost:5432/<db> npm test` also runs the paid job path on a local Postgres.
+
+### Env vars for booking
+
+Instant price needs the first two. Book and pay needs all of these plus the Resend vars above; if any is missing the booking step is hidden.
+
+| Name | Purpose |
+| --- | --- |
+| `HB_API_URL` | Supply partner API origin, no trailing slash. |
+| `HB_API_KEY` | Partner API key (Bearer). Never commit it. |
+| `HB_WEBHOOK_SECRET` | Secret the partner signs callbacks with. Callback URL: `<SITE_URL>/api/hb/webhook`. |
+| `SDC_STRIPE_SECRET_KEY` | Secret key of the courier brand's own Stripe account (not any other company's). |
+| `SDC_STRIPE_WEBHOOK_SECRET` | Signing secret of the Stripe webhook endpoint `<SITE_URL>/api/stripe/webhook`, sending `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed` and `checkout.session.expired`. |
+| `DATABASE_URL` | Postgres for bookings. Never a prisma.io host. |
+| `SDC_LINK_SECRET` | Optional. Signs price tokens and customer links. Defaults to a value derived from the Stripe key; set it so rotating the Stripe key does not break old email links. |
+| `SDC_LIABILITY_LIMIT` | Goods in transit limit shown in the terms. Default `£500`. Draft: solicitor to confirm. |
+
+Tuning, all optional: `SDC_SAME_DAY_CUTOFF` (default `14:00`, UK time), `SDC_TODAY_BY_MIN_HOURS` (3), `SDC_PRICE_CACHE_MINUTES` (30, never less), `SDC_MARKUP` (1.25), `SDC_MARGIN_FLOOR` (0.9), `SDC_VAT_RATE` (0.2), `SDC_COVER_FIRST_STEP_MINUTES` (20), `SDC_COVER_STEP_MINUTES` (20), `SDC_COVER_STEPS` (3), `SDC_COVER_CUTOFF_MINUTES` (90), and for scheduled jobs `SDC_SCHEDULED_FIRST_STEP_MINUTES` (120), `SDC_SCHEDULED_STEP_MINUTES` (120), `SDC_SCHEDULED_COVER_CUTOFF_MINUTES` (480, always finished by 07:00 on the collection day).
+
+The partner contract is coded against the brief of 7 Dec 2026 in `lib/hb.js` (price, post load, price change `PATCH /api/v1/loads/{id}`, withdraw `POST /api/v1/loads/{id}/cancel`). Adjust that one file when the real endpoints land.
 
 ## Placeholders that still need real values
 

@@ -2,7 +2,7 @@ import http from "node:http";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { loadConfig } from "./config.js";
+import { bookingReady, loadConfig } from "./config.js";
 import { tokensFor } from "./lib/seo.js";
 import { replaceTokens } from "./lib/html.js";
 import { getSeoPage, normalizePath } from "./lib/pages.js";
@@ -10,10 +10,17 @@ import { HTML_CACHE_CONTROL, childSitemapXml, llmsTxt, renderSeoPage, sitemapXml
 import { validateQuote, newQuoteId, quoteThanksHtml, quoteFormErrorHtml } from "./lib/quote.js";
 import { sendQuoteEmails } from "./lib/mail.js";
 import { clientIp, createRateLimiter } from "./lib/rate-limit.js";
+import { createBookingService } from "./lib/booking.js";
+import { bookingPageHtml } from "./lib/booking-page.js";
+import { createHbClient, verifyHbSignature } from "./lib/hb.js";
+import { createStripeClient, verifyStripeSignature } from "./lib/stripe.js";
+import { createMemoryStore, createPgStore } from "./lib/store.js";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(ROOT, "public");
 const MAX_BODY = 16 * 1024;
+const MAX_WEBHOOK_BODY = 512 * 1024;
+const WORKER_MS = 60_000;
 
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -134,12 +141,12 @@ function replyQuote(req, res, status, payload, extra = {}) {
   });
 }
 
-async function readBody(req) {
+async function readBody(req, max = MAX_BODY) {
   const chunks = [];
   let size = 0;
   for await (const chunk of req) {
     size += chunk.length;
-    if (size > MAX_BODY) {
+    if (size > max) {
       const err = new Error("Payload too large");
       err.status = 413;
       throw err;
@@ -157,7 +164,179 @@ function safeJoin(urlPath) {
   return abs;
 }
 
-export function createApp({ config = loadConfig(), sendEmail, limiter = createRateLimiter(), fetchImpl } = {}) {
+/** The booking service with real clients. Bookings need DATABASE_URL; without it the store is in memory and booking stays off. */
+export async function createBookingFromConfig(config, { fetchImpl = fetch } = {}) {
+  const b = config.booking;
+  const store = b.databaseUrl ? await createPgStore(b.databaseUrl) : createMemoryStore();
+  await store.init();
+  return createBookingService({
+    config,
+    store,
+    hb: createHbClient({ apiUrl: b.hbApiUrl, apiKey: b.hbApiKey, fetchImpl }),
+    stripe: createStripeClient({ secretKey: b.stripeSecretKey, fetchImpl }),
+    fetchImpl,
+  });
+}
+
+/** Once a minute: anything due on a paid job (price steps, alerts, the cut off). Survives restarts because the plan is stored. */
+export function startWorker(booking, { everyMs = WORKER_MS } = {}) {
+  let running = false;
+  const tick = async () => {
+    if (running) return;
+    running = true;
+    try {
+      await booking.runDue();
+    } catch (err) {
+      console.error("[worker]", err.message);
+    } finally {
+      running = false;
+    }
+  };
+  const timer = setInterval(tick, everyMs);
+  timer.unref();
+  setTimeout(tick, 5_000).unref();
+  return () => clearInterval(timer);
+}
+
+export function createApp({
+  config = loadConfig(),
+  sendEmail,
+  limiter = createRateLimiter(),
+  priceLimiter = createRateLimiter({ max: 40 }),
+  bookingLimiter = createRateLimiter({ max: 10 }),
+  fetchImpl,
+  booking,
+} = {}) {
+  const bookingService =
+    booking ||
+    createBookingService({
+      config,
+      store: createMemoryStore(),
+      hb: createHbClient({ apiUrl: config.booking.hbApiUrl, apiKey: config.booking.hbApiKey, fetchImpl: fetchImpl || fetch }),
+      stripe: createStripeClient({ secretKey: config.booking.stripeSecretKey, fetchImpl: fetchImpl || fetch }),
+      fetchImpl: fetchImpl || fetch,
+    });
+
+  async function readJsonPost(req, res, max = MAX_BODY) {
+    if (req.method !== "POST") {
+      json(res, 405, { ok: false, error: "Method not allowed." }, { "Cache-Control": "no-store" });
+      return null;
+    }
+    let raw;
+    try {
+      raw = await readBody(req, max);
+    } catch (err) {
+      json(res, err.status || 400, { ok: false, error: err.message || "Could not read the request." }, { "Cache-Control": "no-store" });
+      return null;
+    }
+    return raw;
+  }
+
+  async function handlePrice(req, res) {
+    const raw = await readJsonPost(req, res);
+    if (raw == null) return;
+    let body;
+    try {
+      body = parseQuoteBody(raw, req.headers["content-type"]);
+    } catch {
+      json(res, 400, { ok: false, error: "Send the job as JSON." }, { "Cache-Control": "no-store" });
+      return;
+    }
+    const limit = priceLimiter.check(clientIp(req));
+    if (!limit.ok) {
+      json(res, 429, { ok: false, error: "Too many price checks. Wait a few minutes and try again." }, { "Retry-After": String(limit.retryAfterSec), "Cache-Control": "no-store" });
+      return;
+    }
+    const out = await bookingService.quotePrice(body);
+    json(res, out.status, out.body, { "Cache-Control": "no-store" });
+  }
+
+  async function handleBooking(req, res) {
+    const raw = await readJsonPost(req, res);
+    if (raw == null) return;
+    let body;
+    try {
+      body = parseQuoteBody(raw, req.headers["content-type"]);
+    } catch {
+      json(res, 400, { ok: false, error: "Send the booking as JSON." }, { "Cache-Control": "no-store" });
+      return;
+    }
+    if (String(body.website || "").trim()) {
+      json(res, 200, { ok: true, spam: true }, { "Cache-Control": "no-store" });
+      return;
+    }
+    const limit = bookingLimiter.check(clientIp(req));
+    if (!limit.ok) {
+      json(res, 429, { ok: false, error: "Too many attempts. Your details are still here. Wait a few minutes and try again." }, { "Retry-After": String(limit.retryAfterSec), "Cache-Control": "no-store" });
+      return;
+    }
+    const out = await bookingService.startBooking(body);
+    json(res, out.status, out.body, { "Cache-Control": "no-store" });
+  }
+
+  async function handleStripeWebhook(req, res) {
+    const raw = await readJsonPost(req, res, MAX_WEBHOOK_BODY);
+    if (raw == null) return;
+    if (!verifyStripeSignature(config.booking.stripeWebhookSecret, req.headers["stripe-signature"], raw)) {
+      json(res, 400, { ok: false, error: "Bad signature." });
+      return;
+    }
+    let event;
+    try {
+      event = JSON.parse(raw);
+    } catch {
+      json(res, 400, { ok: false, error: "Bad JSON." });
+      return;
+    }
+    await bookingService.handleStripeEvent(event);
+    json(res, 200, { received: true });
+  }
+
+  async function handleHbWebhook(req, res) {
+    const raw = await readJsonPost(req, res, MAX_WEBHOOK_BODY);
+    if (raw == null) return;
+    if (!verifyHbSignature(config.booking.hbWebhookSecret, req.headers["hb-signature"], raw)) {
+      json(res, 400, { ok: false, error: "Bad signature." });
+      return;
+    }
+    let payload;
+    try {
+      payload = JSON.parse(raw);
+    } catch {
+      json(res, 400, { ok: false, error: "Bad JSON." });
+      return;
+    }
+    await bookingService.handleHbCallback(payload);
+    json(res, 200, { received: true });
+  }
+
+  const PRIVATE = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" };
+
+  async function handleBookingPage(req, res, ref, url, pod) {
+    const token = url.searchParams.get("t");
+    if (pod) {
+      const out = await bookingService.podFor(ref, token);
+      if (out.status === 200) {
+        send(res, 200, out.file.body, { "Content-Type": out.file.type, "Content-Disposition": `inline; filename="POD-${ref}"`, ...PRIVATE });
+      } else if (out.status === 302) {
+        send(res, 302, "", { Location: out.location, ...PRIVATE });
+      } else {
+        const msg = out.status === 502 ? "Could not fetch the proof of delivery just now. Try again shortly." : out.found ? "Proof of delivery is not ready yet." : "Not found.";
+        send(res, out.status, msg, { "Content-Type": "text/plain; charset=utf-8", ...PRIVATE });
+      }
+      return;
+    }
+    const found = await bookingService.viewBooking(ref, token);
+    if (!found) {
+      send(res, 404, bookingPageHtml(config, null), { "Content-Type": "text/html; charset=utf-8", ...PRIVATE });
+      return;
+    }
+    send(res, 200, bookingPageHtml(config, found, bookingService.links(found), url.searchParams.get("paid") === "1"), {
+      "Content-Type": "text/html; charset=utf-8",
+      ...PRIVATE,
+    });
+  }
+
   async function handleQuote(req, res) {
     if (req.method === "GET") {
       json(res, 405, { ok: false, error: "Use POST to send a quote request." });
@@ -282,6 +461,27 @@ export function createApp({ config = loadConfig(), sendEmail, limiter = createRa
         await handleQuote(req, res);
         return;
       }
+      if (urlPath === "/api/price") {
+        await handlePrice(req, res);
+        return;
+      }
+      if (urlPath === "/api/booking") {
+        await handleBooking(req, res);
+        return;
+      }
+      if (urlPath === "/api/stripe/webhook") {
+        await handleStripeWebhook(req, res);
+        return;
+      }
+      if (urlPath === "/api/hb/webhook") {
+        await handleHbWebhook(req, res);
+        return;
+      }
+      const bookingMatch = /^\/booking\/(SDC-[A-Z0-9]{6})(\/pod)?\/?$/.exec(urlPath);
+      if (bookingMatch && (req.method === "GET" || req.method === "HEAD")) {
+        await handleBookingPage(req, res, bookingMatch[1], url, Boolean(bookingMatch[2]));
+        return;
+      }
       if (urlPath === "/health") {
         json(res, 200, { ok: true });
         return;
@@ -331,7 +531,15 @@ const isMain = process.argv[1] && import.meta.url === pathToFileURL(path.resolve
 if (isMain) {
   const port = Number(process.env.PORT || 8080);
   const host = "0.0.0.0";
-  createApp().listen(port, host, () => {
-    console.log(`Same-day courier site listening on ${host}:${port}`);
+  const config = loadConfig();
+  const booking = await createBookingFromConfig(config).catch((err) => {
+    // A database problem must not take the site down: the emailed quote still works.
+    console.error("[booking] could not start, staying on emailed quotes:", err.message);
+    config.booking.databaseUrl = "";
+    return undefined;
   });
+  createApp({ config, booking }).listen(port, host, () => {
+    console.log(`Same-day courier site listening on ${host}:${port}. Online booking ${booking && bookingReady(config) ? "on" : "off"}.`);
+  });
+  if (booking && bookingReady(config)) startWorker(booking);
 }
