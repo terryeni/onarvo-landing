@@ -1,0 +1,2187 @@
+[
+  {
+    "source": "/same-day-courier",
+    "destination": "https://samedaycourier.miragano.app/",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/",
+    "destination": "https://samedaycourier.miragano.app/",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham.html",
+    "destination": "https://samedaycourier.miragano.app/locations/birmingham",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham",
+    "destination": "https://samedaycourier.miragano.app/locations/birmingham",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-brighton.html",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-brighton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-brighton",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-brighton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-bristol.html",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-bristol",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-bristol",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-bristol",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-cambridge.html",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-cambridge",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-cambridge",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-cambridge",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-cardiff.html",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-cardiff",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-cardiff",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-cardiff",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-doncaster.html",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-doncaster",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-doncaster",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-doncaster",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-dover.html",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-dover",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-dover",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-dover",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-edinburgh.html",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-edinburgh",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-edinburgh",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-edinburgh",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-exeter.html",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-exeter",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-exeter",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-exeter",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-felixstowe.html",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-felixstowe",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-felixstowe",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-felixstowe",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-glasgow.html",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-glasgow",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-glasgow",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-glasgow",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-gloucester.html",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-gloucester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-gloucester",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-gloucester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-hull.html",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-hull",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-hull",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-hull",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-ipswich.html",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-ipswich",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-ipswich",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-ipswich",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-leeds.html",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-leeds",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-leeds",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-leeds",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-leicester.html",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-leicester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-leicester",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-leicester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-lincoln.html",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-lincoln",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-lincoln",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-lincoln",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-liverpool.html",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-liverpool",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-liverpool",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-liverpool",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-london.html",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-london",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-london",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-london",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-luton.html",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-luton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-luton",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-luton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-manchester.html",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-manchester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-manchester",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-manchester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-milton-keynes.html",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-milton-keynes",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-milton-keynes",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-milton-keynes",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-newcastle.html",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-newcastle",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-newcastle",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-newcastle",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-norwich.html",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-norwich",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-norwich",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-norwich",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-nottingham.html",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-nottingham",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-nottingham",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-nottingham",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-oxford.html",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-oxford",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-oxford",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-oxford",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-plymouth.html",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-plymouth",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-plymouth",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-plymouth",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-reading.html",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-reading",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-reading",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-reading",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-sheffield.html",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-sheffield",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-sheffield",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-sheffield",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-southampton.html",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-southampton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-southampton",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-southampton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-swindon.html",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-swindon",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-swindon",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-swindon",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-york.html",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-york",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/birmingham-to-york",
+    "destination": "https://samedaycourier.miragano.app/routes/birmingham-to-york",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/burton-upon-trent.html",
+    "destination": "https://samedaycourier.miragano.app/locations/burton-upon-trent",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/burton-upon-trent",
+    "destination": "https://samedaycourier.miragano.app/locations/burton-upon-trent",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coalville.html",
+    "destination": "https://samedaycourier.miragano.app/locations/coalville",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coalville",
+    "destination": "https://samedaycourier.miragano.app/locations/coalville",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/corby.html",
+    "destination": "https://samedaycourier.miragano.app/locations/corby",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/corby",
+    "destination": "https://samedaycourier.miragano.app/locations/corby",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry.html",
+    "destination": "https://samedaycourier.miragano.app/locations/coventry",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry",
+    "destination": "https://samedaycourier.miragano.app/locations/coventry",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-brighton.html",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-brighton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-brighton",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-brighton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-bristol.html",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-bristol",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-bristol",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-bristol",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-cambridge.html",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-cambridge",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-cambridge",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-cambridge",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-cardiff.html",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-cardiff",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-cardiff",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-cardiff",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-doncaster.html",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-doncaster",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-doncaster",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-doncaster",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-dover.html",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-dover",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-dover",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-dover",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-edinburgh.html",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-edinburgh",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-edinburgh",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-edinburgh",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-exeter.html",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-exeter",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-exeter",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-exeter",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-felixstowe.html",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-felixstowe",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-felixstowe",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-felixstowe",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-glasgow.html",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-glasgow",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-glasgow",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-glasgow",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-gloucester.html",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-gloucester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-gloucester",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-gloucester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-hull.html",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-hull",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-hull",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-hull",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-ipswich.html",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-ipswich",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-ipswich",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-ipswich",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-leeds.html",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-leeds",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-leeds",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-leeds",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-lincoln.html",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-lincoln",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-lincoln",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-lincoln",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-liverpool.html",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-liverpool",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-liverpool",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-liverpool",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-london.html",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-london",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-london",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-london",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-luton.html",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-luton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-luton",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-luton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-manchester.html",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-manchester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-manchester",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-manchester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-milton-keynes.html",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-milton-keynes",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-milton-keynes",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-milton-keynes",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-newcastle.html",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-newcastle",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-newcastle",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-newcastle",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-norwich.html",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-norwich",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-norwich",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-norwich",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-nottingham.html",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-nottingham",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-nottingham",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-nottingham",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-oxford.html",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-oxford",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-oxford",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-oxford",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-plymouth.html",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-plymouth",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-plymouth",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-plymouth",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-reading.html",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-reading",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-reading",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-reading",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-sheffield.html",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-sheffield",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-sheffield",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-sheffield",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-southampton.html",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-southampton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-southampton",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-southampton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-swindon.html",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-swindon",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-swindon",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-swindon",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-york.html",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-york",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/coventry-to-york",
+    "destination": "https://samedaycourier.miragano.app/routes/coventry-to-york",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/daventry.html",
+    "destination": "https://samedaycourier.miragano.app/locations/daventry",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/daventry",
+    "destination": "https://samedaycourier.miragano.app/locations/daventry",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby.html",
+    "destination": "https://samedaycourier.miragano.app/locations/derby",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby",
+    "destination": "https://samedaycourier.miragano.app/locations/derby",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-birmingham.html",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-birmingham",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-birmingham",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-birmingham",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-brighton.html",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-brighton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-brighton",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-brighton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-bristol.html",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-bristol",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-bristol",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-bristol",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-cambridge.html",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-cambridge",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-cambridge",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-cambridge",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-cardiff.html",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-cardiff",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-cardiff",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-cardiff",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-doncaster.html",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-doncaster",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-doncaster",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-doncaster",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-dover.html",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-dover",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-dover",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-dover",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-edinburgh.html",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-edinburgh",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-edinburgh",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-edinburgh",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-exeter.html",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-exeter",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-exeter",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-exeter",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-felixstowe.html",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-felixstowe",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-felixstowe",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-felixstowe",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-glasgow.html",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-glasgow",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-glasgow",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-glasgow",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-gloucester.html",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-gloucester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-gloucester",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-gloucester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-hull.html",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-hull",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-hull",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-hull",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-ipswich.html",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-ipswich",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-ipswich",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-ipswich",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-leeds.html",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-leeds",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-leeds",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-leeds",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-leicester.html",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-leicester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-leicester",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-leicester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-lincoln.html",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-lincoln",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-lincoln",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-lincoln",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-liverpool.html",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-liverpool",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-liverpool",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-liverpool",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-london.html",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-london",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-london",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-london",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-luton.html",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-luton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-luton",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-luton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-manchester.html",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-manchester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-manchester",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-manchester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-milton-keynes.html",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-milton-keynes",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-milton-keynes",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-milton-keynes",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-newcastle.html",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-newcastle",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-newcastle",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-newcastle",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-norwich.html",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-norwich",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-norwich",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-norwich",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-oxford.html",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-oxford",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-oxford",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-oxford",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-plymouth.html",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-plymouth",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-plymouth",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-plymouth",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-reading.html",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-reading",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-reading",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-reading",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-sheffield.html",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-sheffield",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-sheffield",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-sheffield",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-southampton.html",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-southampton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-southampton",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-southampton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-swindon.html",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-swindon",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-swindon",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-swindon",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-york.html",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-york",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/derby-to-york",
+    "destination": "https://samedaycourier.miragano.app/routes/derby-to-york",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/grantham.html",
+    "destination": "https://samedaycourier.miragano.app/locations/grantham",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/grantham",
+    "destination": "https://samedaycourier.miragano.app/locations/grantham",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/hinckley.html",
+    "destination": "https://samedaycourier.miragano.app/locations/hinckley",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/hinckley",
+    "destination": "https://samedaycourier.miragano.app/locations/hinckley",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/index.html",
+    "destination": "https://samedaycourier.miragano.app/",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/kettering.html",
+    "destination": "https://samedaycourier.miragano.app/locations/kettering",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/kettering",
+    "destination": "https://samedaycourier.miragano.app/locations/kettering",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leamington-spa.html",
+    "destination": "https://samedaycourier.miragano.app/locations/leamington-spa",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leamington-spa",
+    "destination": "https://samedaycourier.miragano.app/locations/leamington-spa",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester.html",
+    "destination": "https://samedaycourier.miragano.app/locations/leicester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester",
+    "destination": "https://samedaycourier.miragano.app/locations/leicester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-birmingham.html",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-birmingham",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-birmingham",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-birmingham",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-brighton.html",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-brighton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-brighton",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-brighton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-bristol.html",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-bristol",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-bristol",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-bristol",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-cambridge.html",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-cambridge",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-cambridge",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-cambridge",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-cardiff.html",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-cardiff",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-cardiff",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-cardiff",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-doncaster.html",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-doncaster",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-doncaster",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-doncaster",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-dover.html",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-dover",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-dover",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-dover",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-edinburgh.html",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-edinburgh",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-edinburgh",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-edinburgh",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-exeter.html",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-exeter",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-exeter",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-exeter",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-felixstowe.html",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-felixstowe",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-felixstowe",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-felixstowe",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-glasgow.html",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-glasgow",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-glasgow",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-glasgow",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-gloucester.html",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-gloucester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-gloucester",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-gloucester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-hull.html",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-hull",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-hull",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-hull",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-ipswich.html",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-ipswich",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-ipswich",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-ipswich",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-leeds.html",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-leeds",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-leeds",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-leeds",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-lincoln.html",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-lincoln",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-lincoln",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-lincoln",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-liverpool.html",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-liverpool",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-liverpool",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-liverpool",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-london.html",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-london",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-london",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-london",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-luton.html",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-luton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-luton",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-luton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-manchester.html",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-manchester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-manchester",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-manchester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-milton-keynes.html",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-milton-keynes",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-milton-keynes",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-milton-keynes",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-newcastle.html",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-newcastle",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-newcastle",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-newcastle",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-norwich.html",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-norwich",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-norwich",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-norwich",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-oxford.html",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-oxford",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-oxford",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-oxford",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-plymouth.html",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-plymouth",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-plymouth",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-plymouth",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-reading.html",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-reading",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-reading",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-reading",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-sheffield.html",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-sheffield",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-sheffield",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-sheffield",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-southampton.html",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-southampton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-southampton",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-southampton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-swindon.html",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-swindon",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-swindon",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-swindon",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-york.html",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-york",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/leicester-to-york",
+    "destination": "https://samedaycourier.miragano.app/routes/leicester-to-york",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/lichfield.html",
+    "destination": "https://samedaycourier.miragano.app/locations/lichfield",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/lichfield",
+    "destination": "https://samedaycourier.miragano.app/locations/lichfield",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/loughborough.html",
+    "destination": "https://samedaycourier.miragano.app/locations/loughborough",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/loughborough",
+    "destination": "https://samedaycourier.miragano.app/locations/loughborough",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/lutterworth.html",
+    "destination": "https://samedaycourier.miragano.app/locations/lutterworth",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/lutterworth",
+    "destination": "https://samedaycourier.miragano.app/locations/lutterworth",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/mansfield.html",
+    "destination": "https://samedaycourier.miragano.app/locations/mansfield",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/mansfield",
+    "destination": "https://samedaycourier.miragano.app/locations/mansfield",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/market-harborough.html",
+    "destination": "https://samedaycourier.miragano.app/locations/market-harborough",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/market-harborough",
+    "destination": "https://samedaycourier.miragano.app/locations/market-harborough",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/melton-mowbray.html",
+    "destination": "https://samedaycourier.miragano.app/locations/melton-mowbray",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/melton-mowbray",
+    "destination": "https://samedaycourier.miragano.app/locations/melton-mowbray",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/milton-keynes.html",
+    "destination": "https://samedaycourier.miragano.app/locations/milton-keynes",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/milton-keynes",
+    "destination": "https://samedaycourier.miragano.app/locations/milton-keynes",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/newark.html",
+    "destination": "https://samedaycourier.miragano.app/locations/newark",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/newark",
+    "destination": "https://samedaycourier.miragano.app/locations/newark",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton.html",
+    "destination": "https://samedaycourier.miragano.app/locations/northampton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton",
+    "destination": "https://samedaycourier.miragano.app/locations/northampton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-birmingham.html",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-birmingham",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-birmingham",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-birmingham",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-brighton.html",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-brighton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-brighton",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-brighton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-bristol.html",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-bristol",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-bristol",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-bristol",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-cambridge.html",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-cambridge",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-cambridge",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-cambridge",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-cardiff.html",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-cardiff",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-cardiff",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-cardiff",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-doncaster.html",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-doncaster",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-doncaster",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-doncaster",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-dover.html",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-dover",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-dover",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-dover",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-edinburgh.html",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-edinburgh",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-edinburgh",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-edinburgh",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-exeter.html",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-exeter",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-exeter",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-exeter",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-felixstowe.html",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-felixstowe",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-felixstowe",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-felixstowe",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-glasgow.html",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-glasgow",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-glasgow",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-glasgow",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-gloucester.html",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-gloucester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-gloucester",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-gloucester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-hull.html",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-hull",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-hull",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-hull",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-ipswich.html",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-ipswich",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-ipswich",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-ipswich",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-leeds.html",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-leeds",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-leeds",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-leeds",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-leicester.html",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-leicester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-leicester",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-leicester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-lincoln.html",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-lincoln",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-lincoln",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-lincoln",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-liverpool.html",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-liverpool",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-liverpool",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-liverpool",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-london.html",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-london",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-london",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-london",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-luton.html",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-luton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-luton",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-luton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-manchester.html",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-manchester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-manchester",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-manchester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-newcastle.html",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-newcastle",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-newcastle",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-newcastle",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-norwich.html",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-norwich",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-norwich",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-norwich",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-nottingham.html",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-nottingham",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-nottingham",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-nottingham",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-oxford.html",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-oxford",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-oxford",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-oxford",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-plymouth.html",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-plymouth",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-plymouth",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-plymouth",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-reading.html",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-reading",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-reading",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-reading",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-sheffield.html",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-sheffield",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-sheffield",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-sheffield",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-southampton.html",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-southampton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-southampton",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-southampton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-swindon.html",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-swindon",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-swindon",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-swindon",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-york.html",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-york",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/northampton-to-york",
+    "destination": "https://samedaycourier.miragano.app/routes/northampton-to-york",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham.html",
+    "destination": "https://samedaycourier.miragano.app/locations/nottingham",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham",
+    "destination": "https://samedaycourier.miragano.app/locations/nottingham",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-birmingham.html",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-birmingham",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-birmingham",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-birmingham",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-brighton.html",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-brighton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-brighton",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-brighton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-bristol.html",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-bristol",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-bristol",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-bristol",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-cambridge.html",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-cambridge",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-cambridge",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-cambridge",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-cardiff.html",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-cardiff",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-cardiff",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-cardiff",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-doncaster.html",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-doncaster",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-doncaster",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-doncaster",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-dover.html",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-dover",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-dover",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-dover",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-edinburgh.html",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-edinburgh",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-edinburgh",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-edinburgh",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-exeter.html",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-exeter",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-exeter",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-exeter",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-felixstowe.html",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-felixstowe",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-felixstowe",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-felixstowe",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-glasgow.html",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-glasgow",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-glasgow",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-glasgow",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-gloucester.html",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-gloucester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-gloucester",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-gloucester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-hull.html",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-hull",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-hull",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-hull",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-ipswich.html",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-ipswich",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-ipswich",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-ipswich",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-leeds.html",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-leeds",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-leeds",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-leeds",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-lincoln.html",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-lincoln",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-lincoln",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-lincoln",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-liverpool.html",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-liverpool",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-liverpool",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-liverpool",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-london.html",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-london",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-london",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-london",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-luton.html",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-luton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-luton",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-luton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-manchester.html",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-manchester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-manchester",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-manchester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-milton-keynes.html",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-milton-keynes",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-milton-keynes",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-milton-keynes",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-newcastle.html",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-newcastle",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-newcastle",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-newcastle",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-norwich.html",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-norwich",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-norwich",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-norwich",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-oxford.html",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-oxford",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-oxford",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-oxford",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-plymouth.html",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-plymouth",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-plymouth",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-plymouth",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-reading.html",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-reading",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-reading",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-reading",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-sheffield.html",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-sheffield",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-sheffield",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-sheffield",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-southampton.html",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-southampton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-southampton",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-southampton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-swindon.html",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-swindon",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-swindon",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-swindon",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-york.html",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-york",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nottingham-to-york",
+    "destination": "https://samedaycourier.miragano.app/routes/nottingham-to-york",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nuneaton.html",
+    "destination": "https://samedaycourier.miragano.app/locations/nuneaton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/nuneaton",
+    "destination": "https://samedaycourier.miragano.app/locations/nuneaton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/oadby.html",
+    "destination": "https://samedaycourier.miragano.app/locations/leicester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/oadby",
+    "destination": "https://samedaycourier.miragano.app/locations/leicester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/oakham.html",
+    "destination": "https://samedaycourier.miragano.app/locations/oakham",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/oakham",
+    "destination": "https://samedaycourier.miragano.app/locations/oakham",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/peterborough.html",
+    "destination": "https://samedaycourier.miragano.app/locations/peterborough",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/peterborough",
+    "destination": "https://samedaycourier.miragano.app/locations/peterborough",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/rugby.html",
+    "destination": "https://samedaycourier.miragano.app/locations/rugby",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/rugby",
+    "destination": "https://samedaycourier.miragano.app/locations/rugby",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/solihull.html",
+    "destination": "https://samedaycourier.miragano.app/locations/solihull",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/solihull",
+    "destination": "https://samedaycourier.miragano.app/locations/solihull",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/stamford.html",
+    "destination": "https://samedaycourier.miragano.app/locations/stamford",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/stamford",
+    "destination": "https://samedaycourier.miragano.app/locations/stamford",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/stoke-on-trent.html",
+    "destination": "https://samedaycourier.miragano.app/locations/stoke-on-trent",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/stoke-on-trent",
+    "destination": "https://samedaycourier.miragano.app/locations/stoke-on-trent",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/tamworth.html",
+    "destination": "https://samedaycourier.miragano.app/locations/tamworth",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/tamworth",
+    "destination": "https://samedaycourier.miragano.app/locations/tamworth",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/wellingborough.html",
+    "destination": "https://samedaycourier.miragano.app/locations/wellingborough",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/wellingborough",
+    "destination": "https://samedaycourier.miragano.app/locations/wellingborough",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/wigston.html",
+    "destination": "https://samedaycourier.miragano.app/locations/leicester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/wigston",
+    "destination": "https://samedaycourier.miragano.app/locations/leicester",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/wolverhampton.html",
+    "destination": "https://samedaycourier.miragano.app/locations/wolverhampton",
+    "statusCode": 301
+  },
+  {
+    "source": "/same-day-courier/wolverhampton",
+    "destination": "https://samedaycourier.miragano.app/locations/wolverhampton",
+    "statusCode": 301
+  }
+]

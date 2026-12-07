@@ -6,7 +6,7 @@ import { loadConfig } from "./config.js";
 import { tokensFor } from "./lib/seo.js";
 import { replaceTokens } from "./lib/html.js";
 import { getSeoPage, normalizePath } from "./lib/pages.js";
-import { HTML_CACHE_CONTROL, llmsTxt, renderSeoPage, sitemapXml } from "./lib/render.js";
+import { HTML_CACHE_CONTROL, childSitemapXml, llmsTxt, renderSeoPage, sitemapXml } from "./lib/render.js";
 import { validateQuote, newQuoteId, quoteThanksHtml, quoteFormErrorHtml } from "./lib/quote.js";
 import { sendQuoteEmails } from "./lib/mail.js";
 import { clientIp, createRateLimiter } from "./lib/rate-limit.js";
@@ -294,6 +294,14 @@ export function createApp({ config = loadConfig(), sendEmail, limiter = createRa
       if (urlPath === "/sitemap.xml") {
         send(res, 200, sitemapXml(config), { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=300" });
         return;
+      }
+      const childSitemap = urlPath.match(/^\/sitemaps\/([a-z]+)\.xml$/);
+      if (childSitemap) {
+        const xml = childSitemapXml(childSitemap[1], config);
+        if (xml) {
+          send(res, 200, xml, { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=300" });
+          return;
+        }
       }
       if (urlPath === "/llms.txt") {
         send(res, 200, llmsTxt(config), { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=300" });

@@ -4,7 +4,17 @@ import { loadConfig } from "../config.js";
 import { pageBodyWordCount } from "../lib/copy.js";
 import { jsonLd } from "../lib/seo.js";
 import { HTML_CACHE_CONTROL } from "../lib/render.js";
-import { allSeoPages, GUIDES, HUBS, LOCATIONS, ROUTES, SERVICES, sitemapEntries } from "../lib/pages.js";
+import {
+  allSeoPages,
+  GUIDES,
+  HUBS,
+  LOCATIONS,
+  ROUTE_HUBS,
+  ROUTES,
+  SERVICE_LOCATIONS,
+  SERVICES,
+  sitemapEntries,
+} from "../lib/pages.js";
 import { createApp } from "../server.js";
 
 const cfg = loadConfig({
@@ -67,12 +77,16 @@ test("default SITE_URL is the courier host", () => {
   }
 });
 
-test("page data includes 30 locations, 10 services, 17 guides, 12 routes and hubs", () => {
-  assert.equal(LOCATIONS.length, 30);
+test("page data includes hand-written and generated locations, services, guides, routes and hubs", () => {
+  assert.equal(LOCATIONS.filter((page) => !page.generated).length, 30);
+  assert.equal(LOCATIONS.filter((page) => page.generated).length, 16);
   assert.equal(SERVICES.length, 10);
+  assert.equal(SERVICE_LOCATIONS.length, 32);
   assert.equal(GUIDES.length, 17);
-  assert.equal(ROUTES.length, 12);
+  assert.equal(ROUTES.filter((page) => !page.generated).length, 12);
+  assert.equal(ROUTES.length, 1465);
   assert.equal(HUBS.length, 4);
+  assert.equal(ROUTE_HUBS.length, 31);
   for (const name of [
     "Leicester",
     "Nottingham",
@@ -91,6 +105,13 @@ test("page data includes 30 locations, 10 services, 17 guides, 12 routes and hub
     "Oxford",
     "Bristol",
     "Liverpool",
+    "Market Harborough",
+    "Melton Mowbray",
+    "Corby",
+    "Burton upon Trent",
+    "Leamington Spa",
+    "Solihull",
+    "Lichfield",
   ]) {
     assert.ok(LOCATIONS.some((page) => page.name === name), `missing ${name}`);
   }
@@ -99,15 +120,24 @@ test("page data includes 30 locations, 10 services, 17 guides, 12 routes and hub
   assert.ok(GUIDES.some((page) => page.slug === "what-size-van-do-i-need" && page.sections.some((s) => s.table)));
 });
 
-test("location and service bodies have at least 500 words; guides have at least 800", () => {
+test("body word counts: hand pages as before, generated pages are not thin", () => {
   for (const page of LOCATIONS) {
     const n = pageBodyWordCount(page);
-    assert.ok(n >= 500, `${page.path} has ${n} body words`);
+    const min = page.generated ? 400 : 500;
+    assert.ok(n >= min, `${page.path} has ${n} body words`);
     assert.ok(n <= 900, `${page.path} has ${n} body words (unexpectedly long)`);
   }
   for (const page of SERVICES) {
     const n = pageBodyWordCount(page);
     assert.ok(n >= 500, `${page.path} has ${n} body words`);
+  }
+  for (const page of SERVICE_LOCATIONS) {
+    const n = pageBodyWordCount(page);
+    assert.ok(n >= 350, `${page.path} has ${n} body words`);
+  }
+  for (const page of ROUTES.filter((route) => route.generated)) {
+    const n = pageBodyWordCount(page);
+    assert.ok(n >= 400, `${page.path} has ${n} body words`);
   }
   for (const page of GUIDES) {
     const n = pageBodyWordCount(page);
@@ -117,8 +147,18 @@ test("location and service bodies have at least 500 words; guides have at least 
 });
 
 test("every sitemap URL returns 200 with unique title, unique meta, one H1, canonical and valid JSON-LD", async () => {
-  const sitemap = await get("/sitemap.xml");
-  assert.equal(sitemap.res.status, 200);
+  const index = await get("/sitemap.xml");
+  assert.equal(index.res.status, 200);
+  assert.match(index.text, /<sitemapindex /);
+  const children = [...index.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.ok(children.length >= 5);
+  const sitemap = { text: "" };
+  for (const child of children) {
+    const res = await get(new URL(child).pathname);
+    assert.equal(res.res.status, 200, child);
+    assert.match(res.text, /<urlset /);
+    sitemap.text += res.text;
+  }
   const locs = [...sitemap.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   const expected = sitemapEntries().map((entry) =>
     entry.path === "/" ? "https://example.test/" : `https://example.test${entry.path}`
@@ -220,8 +260,46 @@ test("JSON-LD types match page kind, with 3-level breadcrumbs on inner pages", a
   const route = parseLd((await get("/routes/leicester-to-london")).text);
   assert.ok(graphTypes(route).includes("Service"));
   const routeCrumbs = route["@graph"].find((n) => n["@type"] === "BreadcrumbList").itemListElement;
-  assert.equal(routeCrumbs.length, 3);
+  assert.equal(routeCrumbs.length, 4);
   assert.equal(routeCrumbs[1].item, "https://example.test/routes");
+  assert.equal(routeCrumbs[2].item, "https://example.test/routes/from/leicester");
+  assert.equal(routeCrumbs[3].item, "https://example.test/routes/leicester-to-london");
+
+  const generatedRoute = parseLd((await get("/routes/corby-to-felixstowe")).text);
+  assert.ok(graphTypes(generatedRoute).includes("Service"));
+  assert.ok(graphTypes(generatedRoute).includes("FAQPage"));
+  const genCrumbs = generatedRoute["@graph"].find((n) => n["@type"] === "BreadcrumbList").itemListElement;
+  assert.deepEqual(
+    genCrumbs.map((c) => c.item),
+    [
+      "https://example.test/",
+      "https://example.test/routes",
+      "https://example.test/routes/from/corby",
+      "https://example.test/routes/corby-to-felixstowe",
+    ]
+  );
+
+  const serviceTown = parseLd((await get("/services/document-courier/nottingham")).text);
+  assert.ok(graphTypes(serviceTown).includes("Service"));
+  assert.ok(graphTypes(serviceTown).includes("FAQPage"));
+  const stCrumbs = serviceTown["@graph"].find((n) => n["@type"] === "BreadcrumbList").itemListElement;
+  assert.deepEqual(
+    stCrumbs.map((c) => c.item),
+    [
+      "https://example.test/",
+      "https://example.test/services",
+      "https://example.test/services/document-courier",
+      "https://example.test/services/document-courier/nottingham",
+    ]
+  );
+  const stService = serviceTown["@graph"].find((n) => n["@type"] === "Service");
+  assert.deepEqual(stService.areaServed, { "@type": "City", name: "Nottingham" });
+
+  const originHub = parseLd((await get("/routes/from/leicester")).text);
+  assert.ok(graphTypes(originHub).includes("CollectionPage"));
+  const hubCrumbs = originHub["@graph"].find((n) => n["@type"] === "BreadcrumbList").itemListElement;
+  assert.equal(hubCrumbs.length, 3);
+  assert.equal(hubCrumbs[1].item, "https://example.test/routes");
 
   const hub = parseLd((await get("/locations")).text);
   assert.ok(graphTypes(hub).includes("CollectionPage"));
@@ -229,9 +307,14 @@ test("JSON-LD types match page kind, with 3-level breadcrumbs on inner pages", a
 });
 
 test("sitemap and llms.txt list hubs, services, locations, routes and guides", async () => {
-  const sitemap = await get("/sitemap.xml");
+  const index = await get("/sitemap.xml");
+  assert.equal(index.res.status, 200);
+  const sitemap = { text: "" };
+  for (const name of ["pages", "locations", "services", "routes", "guides"]) {
+    assert.match(index.text, new RegExp(`https://example.test/sitemaps/${name}.xml`));
+    sitemap.text += (await get(`/sitemaps/${name}.xml`)).text;
+  }
   const llms = await get("/llms.txt");
-  assert.equal(sitemap.res.status, 200);
   assert.match(sitemap.text, /https:\/\/example.test\/locations\/leicester/);
   assert.match(sitemap.text, /https:\/\/example.test\/services\/urgent-same-day-courier/);
   assert.match(sitemap.text, /https:\/\/example.test\/guides\/how-much-does-a-same-day-courier-cost/);
@@ -242,7 +325,7 @@ test("sitemap and llms.txt list hubs, services, locations, routes and guides", a
   assert.match(sitemap.text, /https:\/\/example.test\/routes</);
   assert.match(sitemap.text, /https:\/\/example.test\/cookies</);
   for (const page of allSeoPages()) {
-    assert.match(sitemap.text, new RegExp(`https://example.test${page.path}`));
+    assert.ok(sitemap.text.includes(`<loc>https://example.test${page.path}</loc>`), page.path);
   }
   assert.match(llms.text, /only contact path/);
   assert.match(llms.text, /## Hubs/);
