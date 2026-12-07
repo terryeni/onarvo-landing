@@ -310,6 +310,8 @@
         errors.whenDate = "Enter the date you need the collection.";
       } else if (name === "name" && value.length < 2) {
         errors.name = "Enter your name.";
+      } else if (name === "name" && (value.match(/\d/g) || []).length >= 5 && (value.match(/\d/g) || []).length > (value.match(/\p{L}/gu) || []).length) {
+        errors.name = "That looks like a phone number. Put your name here and the number in the phone field.";
       } else if (name === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
         errors.email = "Enter a valid email address.";
       } else if (name === "phone" && value.replace(/\D/g, "").length < 10) {
