@@ -1,6 +1,6 @@
 # Status: same-day courier site
 
-Last updated: 6 Dec 2026
+Last updated: 7 Dec 2026
 
 ## What this is
 
@@ -20,15 +20,19 @@ Courier landing page with a three-step quote form, generated location, service, 
 
 ## Page counts
 
+Before 7 Dec 2026: 77 URLs. After branch `feat/seo-scale`: 1,609 URLs.
+
 - Home, privacy, cookies, terms
 - Hubs: `/locations`, `/services`, `/guides`, `/routes`
-- 30 location pages
-- 10 service pages (including urgent same-day courier)
-- 12 corridor pages under `/routes/`
+- 46 location pages (30 hand-written, 16 generated core towns)
+- 10 service pages, plus 32 service-by-town pages (`/services/<service>/<town>`)
+- 1,465 route pages (12 hand-written corridors, 1,453 generated), plus 31 route hubs (`/routes/from/<town>`)
 - 17 guides (800 to 1,200 words)
+- Sitemap index at `/sitemap.xml`, split into five sitemaps under `/sitemaps/`
 
 ## Recent activity
 
+- 2026-12-07 - SEO at scale (branch `feat/seo-scale`, PR open, not merged or deployed): route pages for every core town pair and to 15 major UK cities and ports, 13 further destinations from the six main origins, origin hubs, 16 generated town pages, 32 service-by-town pages, split sitemaps, llms.txt with hubs and how to get a price. Distances and drive times are computed estimates (method on `/routes#how-we-estimate`). Prices: `npm run prices:snapshot` is ready, but the HaulageBoard partner price endpoint is not live yet, so the snapshot is empty and no page shows a price. These pages are the targets of the 301s from the WILD Axis courier pages (thewildaxisgroup PR #30), so deploy this before that PR merges.
 - 2026-12-06 - Handover note added (`HANDOVER.md`). GitHub repo renamed from `terryeni/onarvo-landing` to `terryeni/same-day-courier`; old URL redirects; description set to "Same Day Courier marketing and quote site". Google Ads campaign "SDC Leicester Search" (24606283147) optimised: ad strength Good, 33 or more negatives, 36 enabled keywords, headline aligned to the van types on the site, sitelinks, callouts and a services snippet. Account verified and taken off the advertiser-verification pause. Twice-daily ads monitoring set for 9:00 AM and 4:00 PM UK. PR #2 merged to `main`. Live tree matches `main`.
 - 2026-12-06 - UK cookie banner with equal Accept and Reject, Consent Mode v2 defaults denied before GTM, cookie policy at `/cookies`, privacy names Google Ads and GTM. CSP allows ad.doubleclick.net and google.co.uk. `/leicester/same-day` 301s to `/locations/leicester`. Honeypot responses set `spam: true` so the client skips `quote_submit`. `POST /api/quote` accepts urlencoded form posts.
 - 2026-12-05 - Installed Google Tag Manager container `GTM-KTV32RG5` site-wide (head snippet plus noscript iframe). Successful quote sends push a `quote_submit` dataLayer event with postcodes and item type only, not email or phone. CSP allows googletagmanager.com, google-analytics.com and googleadservices.com.
@@ -41,6 +45,9 @@ Courier landing page with a three-step quote form, generated location, service, 
 
 ## Open work
 
+- Prices not live: when the HaulageBoard endpoint (`POST /api/v1/price`) ships, set `HB_API_URL` and `HB_API_KEY` where the snapshot is built, run `npm run prices:snapshot`, check a few figures, commit `lib/data/prices-snapshot.json` and redeploy. Until then route pages show no price, by design.
+- Deploy order: deploy `feat/seo-scale` first, then merge thewildaxisgroup PR #30 (its 301s point here).
+- After deploy: submit `/sitemap.xml` in Search Console and Bing, and watch indexing of `/sitemaps/routes.xml`. Roll back to fewer routes if Google indexes few of them after a few weeks.
 - Keep Miragano App env vars set: `RESEND_API_KEY`, `QUOTE_TO_EMAIL` (one address or a comma-separated list), `QUOTE_FROM_EMAIL`.
 - Confirm the Miragano git link still resolves after the GitHub rename. Do not change the Miragano project or redeploy.
 - `site.js` and `site.css` are cached for 24 hours (`max-age=86400`) with no cache-busting.

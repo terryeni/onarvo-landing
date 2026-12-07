@@ -295,3 +295,12 @@ body.cookie-open .sticky-cta { display: none !important; }
   .cookie-btn { flex: 1; }
   body.cookie-open { padding-bottom: 14rem; }
 }
+
+/* Route facts box (generated route pages) */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 22px 0 8px; padding: 0; }
+.facts div { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
+.facts dt { color: var(--muted); font-size: 13px; margin: 0 0 4px; }
+.facts dd { margin: 0; font-size: 15px; }
+.facts-note { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+.facts-note a { color: inherit; }
+.more-links { margin-top: 32px; }

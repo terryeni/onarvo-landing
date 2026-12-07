@@ -1,0 +1,6 @@
+{
+  "generatedAt": null,
+  "source": "HaulageBoard partner price endpoint (POST /api/v1/price). Not run yet: the endpoint is not live, so no route shows a price.",
+  "vehicleClass": "SMALL_VAN",
+  "routes": {}
+}

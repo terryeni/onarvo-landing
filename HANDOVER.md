@@ -1,6 +1,6 @@
 # Same Day Courier handover
 
-Last updated: 6 Dec 2026, 23:42 UK (Europe/London)
+Last updated: 7 Dec 2026 (SEO at scale added in section 4a). Previous: 6 Dec 2026, 23:42 UK (Europe/London)
 Written by Alex (Group CTO) for Terry.
 
 This note is a factual record of the Same Day Courier product as it stood on the evening of 6 Dec 2026. It does not invent work, and it does not include secrets, passwords, API keys, or payment card numbers.
@@ -82,6 +82,16 @@ Public HTML is cached with `Cache-Control: public, max-age=300, stale-while-reva
 Home H1 is "Same-day courier from Leicester". Title: "Same Day Courier Leicester | Urgent same-day delivery UK". Inner pages use 3-level breadcrumbs and related links. Location and service bodies are written as unique copy. Guides use Article/BlogPosting JSON-LD. Schema also includes WebSite (no SearchAction) and Organization/LocalBusiness on home, and Service on service, location and route pages. Self-referencing `hreflang="en-GB"` is used. Optional `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` metas are omitted when those env vars are empty.
 
 `/leicester/same-day` 301s to `/locations/leicester`. `/llms.txt`, `robots.txt` and the sitemap include the product URLs. Robots still allow AI crawlers.
+
+### 4a. SEO at scale (7 Dec 2026, branch `feat/seo-scale`)
+
+The HaulageBoard approach (programmatic pages from real data, answer first, FAQPage schema, hubs, split sitemaps, llms.txt, AI crawlers allowed) applied at the size that fits a Leicester courier. See README "SEO pages" and "Prices on route pages" for the files.
+
+- 1,609 URLs, up from 77: 1,465 route pages, 31 route hubs, 46 locations, 32 service-by-town pages.
+- Route pages state road miles, drive time, the drive from Leicester, a rule-of-thumb latest collection for a 5pm delivery, which vans suit, and zone, port or crossing notes. Every figure is computed in `lib/geo.js`. They are estimates and the pages say so.
+- No price shows until `lib/data/prices-snapshot.json` is filled by `npm run prices:snapshot` from the HaulageBoard partner endpoint. The endpoint was not live on 7 Dec 2026.
+- No medical courier pages, by design.
+- The WILD Axis site 301s its 218 old courier pages here (thewildaxisgroup PR #30). `tests/fixtures/wildaxis-redirects.json` holds its redirect list, and `tests/seo-scale.test.js` checks that every target exists. Deploy this branch before that PR merges.
 
 ### Quote form and email
 
