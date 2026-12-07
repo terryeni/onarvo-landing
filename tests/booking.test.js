@@ -15,7 +15,8 @@ import {
 } from "../lib/pricing.js";
 import { createBookingService, validateJob } from "../lib/booking.js";
 import { createMemoryStore } from "../lib/store.js";
-import { createHbClient, loadBody, signHbPayload, verifyHbSignature, readCallback } from "../lib/hb.js";
+import { HbError, collectWindowFor, createHbClient, loadBody, signHbPayload, verifyHbSignature, readCallback } from "../lib/hb.js";
+import { customerFromPence } from "../lib/prices.js";
 import { createStripeClient, formEncode, signStripePayload, verifyStripeSignature } from "../lib/stripe.js";
 import { signToken, verifyToken, viewToken, linkSecret } from "../lib/tokens.js";
 import { ukInstant } from "../lib/time.js";
@@ -70,23 +71,31 @@ const DETAILS = {
 
 const BAND = { low: 3000, middle: 3600, high: 4321, distanceMiles: 28 };
 
-function harness({ cfg = config(), band = BAND, priceFails = false, store = createMemoryStore(), clock = { now: new Date(MORNING) } } = {}) {
-  const calls = { price: [], post: [], raise: [], withdraw: [], refund: [], checkout: [], emails: [] };
+function harness({ cfg = config(), band = BAND, priceFails = false, store = createMemoryStore(), clock = { now: new Date(MORNING) }, raiseError = null, withdrawError = null } = {}) {
+  const calls = { price: [], post: [], raise: [], withdraw: [], refund: [], checkout: [], emails: [], tracking: [] };
   const hb = {
     async price(args) {
       calls.price.push(args);
       if (priceFails) throw new Error("down");
       return band;
     },
-    async postLoad(booking) {
-      calls.post.push({ ref: booking.ref, bookNowPence: booking.cover.currentPence, body: loadBody(booking) });
-      return { loadId: "load_1", loadRef: "HB-1" };
+    async postLoad(booking, opts) {
+      calls.post.push({ ref: booking.ref, bookNowPence: booking.cover.currentPence, body: loadBody(booking, opts) });
+      return { loadId: "load_1", loadRef: "HB-1", bookNowPence: booking.cover.currentPence, trackingUrl: "https://partner.example/t/tok" };
     },
-    async setBookNowPrice(loadId, pence) {
-      calls.raise.push({ loadId, pence, at: clock.now.toISOString() });
+    async setBookNowPrice(loadId, pence, ceilingPence) {
+      calls.raise.push({ loadId, pence, ceilingPence, at: clock.now.toISOString() });
+      if (raiseError) throw raiseError;
+      return { unchanged: false, bookNowPence: pence };
     },
     async withdrawLoad(loadId) {
       calls.withdraw.push(loadId);
+      if (withdrawError) throw withdrawError;
+      return { withdrawn: true };
+    },
+    async tracking(loadId) {
+      calls.tracking.push(loadId);
+      return { url: "https://partner.example/t/tok", unbranded: true, status: "IN_TRANSIT", steps: [{ label: "Booked", done: true, at: "2026-12-07T10:05:00.000Z" }, { label: "Collected", done: true, at: "2026-12-07T10:40:00.000Z" }, { label: "Delivered", done: false, at: null }], eta: "About 11:30", etaAt: "2026-12-07T11:30:00.000Z", live: null };
     },
     async fetchFile() {
       return { type: "application/pdf", body: Buffer.from("%PDF") };
@@ -365,9 +374,16 @@ test("payment confirms the booking, emails both, and posts at the middle of the 
   assert.equal(body.pricingMode, "BOOK_NOW");
   assert.equal(body.externalRef, ref);
   assert.equal(body.vehicleClass, "SMALL_VAN");
-  assert.equal(body.collectWithinMins, 60);
+  assert.equal(body.collectWithinMins, 120, "collect now window outlasts the 90 minute refund cut off");
+  assert.equal(body.unbrandedTracking, true);
+  assert.equal(body.paperwork.showCarrierName, false);
+  assert.deepEqual(body.paperwork.collect, { lines: ["Unit 4", "Mill Lane", "Leicester"], contact: "Sam", phone: "07111111111" });
+  assert.equal(body.paperwork.drops[0].contact, "Jo");
+  assert.equal(body.paperwork.goods[0].description, "Two boxes of brochures, about 15 kg");
+  assert.equal(body.paperwork.grossWeightKg, 10);
+  assert.ok(body.podInstructions);
+  assert.doesNotMatch(body.notes || "", /Mill Lane|07111/, "nothing private on the open board");
   assert.equal(body.collectDate, "2026-12-07");
-  assert.equal(body.paperwork.collection.contactName, "Sam");
   assert.equal(body.collectionRef, "PO-1");
 
   const toCustomer = h.calls.emails.filter((e) => e.to === "alex@example.com");
@@ -476,7 +492,7 @@ test("posting failures retry every minute and alert the inbox on the third", asy
     },
     async postLoad() {
       if (fails-- > 0) throw new Error("503");
-      return { loadId: "load_9", loadRef: "HB-9" };
+      return { loadId: "load_9", loadRef: "HB-9", trackingUrl: null };
     },
     async setBookNowPrice() {},
     async withdrawLoad() {},
@@ -562,13 +578,31 @@ test("partner callbacks email the customer as the courier brand at booked, colle
     assert.equal(forged.status, 400);
     assert.equal((await h.store.get(ref)).status, "posted");
 
-    const booked = await hbPost(server.base, { event: "load.booked", data: { loadId: "load_1", externalRef: ref, trackingUrl: "https://track.example/t/abc" } });
+    const booked = await hbPost(server.base, { id: "evt_1", event: "load.booked", data: { loadId: "load_1", externalRef: ref, trackingUrl: "https://partner.example/t/abc" } });
     assert.equal(booked.status, 200);
     let booking = await h.store.get(ref);
     assert.equal(booking.status, "booked");
     assert.equal(booking.nextActionAt, null, "escalation stops once booked");
     const bookedMail = h.calls.emails.find((e) => e.to === "alex@example.com" && /Driver booked/.test(e.subject));
-    assert.match(bookedMail.html, /https:\/\/track\.example\/t\/abc/);
+    const trackLink = `https://example.test/booking/${ref}/track?t=${viewToken(ref, linkSecret(h.cfg))}`;
+    assert.ok(bookedMail.html.includes(trackLink), "tracking link is our own page");
+    assert.doesNotMatch(bookedMail.html, /partner\.example/);
+
+    // Our own tracking page, drawn from the partner feed, naming nobody.
+    const track = await fetch(`${server.base}/booking/${ref}/track?t=${viewToken(ref, linkSecret(h.cfg))}`);
+    assert.equal(track.status, 200);
+    const trackHtml = await track.text();
+    assert.match(trackHtml, /Collected/);
+    assert.match(trackHtml, /Expected delivery/);
+    assert.doesNotMatch(trackHtml, /partner\.example|haulage/i);
+    await fetch(`${server.base}/booking/${ref}/track?t=${viewToken(ref, linkSecret(h.cfg))}`);
+    assert.equal(h.calls.tracking.length, 1, "feed held a minute");
+    assert.equal((await fetch(`${server.base}/booking/${ref}/track?t=bad`)).status, 404);
+
+    // The same event id again (a partner retry) does nothing.
+    const before = h.calls.emails.length;
+    await hbPost(server.base, { id: "evt_1", event: "load.booked", data: { loadId: "load_1", externalRef: ref } });
+    assert.equal(h.calls.emails.length, before);
 
     minutes(h, 30);
     await h.service.runDue();
@@ -577,7 +611,7 @@ test("partner callbacks email the customer as the courier brand at booked, colle
     await hbPost(server.base, { event: "load.collected", data: { loadId: "load_1", externalRef: ref } });
     assert.ok(h.calls.emails.find((e) => e.to === "alex@example.com" && /Collected/.test(e.subject)));
 
-    await hbPost(server.base, { event: "load.delivered", data: { loadId: "load_1", externalRef: ref, podUrl: "https://partner.example/api/v1/loads/load_1/pod" } });
+    await hbPost(server.base, { event: "load.delivered", data: { loadId: "load_1", externalRef: ref, podDocumentUrl: "https://partner.example/api/v1/loads/load_1/pod", receivedBy: "J Smith" } });
     booking = await h.store.get(ref);
     assert.equal(booking.status, "delivered");
     const delivered = h.calls.emails.find((e) => e.to === "alex@example.com" && /Delivered/.test(e.subject));
@@ -605,13 +639,12 @@ test("partner callbacks email the customer as the courier brand at booked, colle
   }
 });
 
-test("tracking and POD that arrive later get their own short email, once", async () => {
+test("tracking.available adds no second email; a POD that arrives later gets one, once", async () => {
   const h = harness();
   const { ref } = await paidBooking(h);
   await h.service.handleHbCallback({ event: "load.booked", data: { externalRef: ref } });
-  await h.service.handleHbCallback({ event: "load.tracking", data: { externalRef: ref, trackingUrl: "https://track.example/x" } });
-  await h.service.handleHbCallback({ event: "load.tracking", data: { externalRef: ref, trackingUrl: "https://track.example/x" } });
-  assert.equal(h.calls.emails.filter((e) => /^Track /.test(e.subject)).length, 1);
+  await h.service.handleHbCallback({ id: "evt_t", event: "tracking.available", data: { externalRef: ref, trackingUrl: "https://partner.example/t/x" } });
+  assert.equal(h.calls.emails.filter((e) => /^Track /.test(e.subject)).length, 0, "the booked email already carried our tracking page");
   await h.service.handleHbCallback({ event: "load.delivered", data: { externalRef: ref } });
   await h.service.handleHbCallback({ event: "document.added", data: { loadId: "load_1", kind: "POD", url: "https://partner.example/f/1" } });
   assert.equal(h.calls.emails.filter((e) => /^Proof of delivery/.test(e.subject)).length, 1);
@@ -651,25 +684,116 @@ test("partner signature check and callback reading", () => {
   assert.equal(readCallback({ event: "load.confirmed", data: {} }).kind, "delivered");
 });
 
-test("partner adapter sends the briefed contract with the key", async () => {
+test("partner adapter speaks the live contract", async () => {
   const seen = [];
+  const reply = (status, body) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
+  let next = null;
   const fetchImpl = async (url, init) => {
     seen.push({ url, init });
-    if (url.endsWith("/api/v1/price")) return new Response(JSON.stringify({ low: 1, middle: 2, high: 3, distanceMiles: 4 }), { status: 200 });
-    if (url.endsWith("/api/v1/loads")) return new Response(JSON.stringify({ load: { id: "L1", ref: "R1" } }), { status: 201 });
-    return new Response("{}", { status: 200 });
+    if (next) {
+      const r = next;
+      next = null;
+      return r;
+    }
+    if (url.includes("/api/v1/price?")) return reply(200, { price: { currency: "GBP", lowPence: 7000, middlePence: 9000, highPence: 11000, miles: 96, estimated: false, vehicleClass: "LWB_VAN" } });
+    if (url.endsWith("/api/v1/loads")) return reply(201, { load: { id: "L1", ref: "R1", bookNowPence: 9000, trackingUrl: "https://partner.example/t/x" } });
+    if (url.endsWith("/tracking")) return reply(200, { tracking: { url: "u", steps: [] } });
+    return reply(200, { load: { bookNowPence: 9500 }, previousPence: 9000 });
   };
-  const hb = createHbClient({ apiUrl: "https://partner.example", apiKey: "k", fetchImpl });
-  assert.deepEqual(await hb.price({ from: "LE1 5XY", to: "NG1 2AB", vehicle: "lwb", when: "now" }), { low: 1, middle: 2, high: 3, distanceMiles: 4 });
-  assert.equal(seen[0].init.headers.Authorization, "Bearer k");
-  assert.deepEqual(JSON.parse(seen[0].init.body), { from: "LE1 5XY", to: "NG1 2AB", vehicleClass: "LWB_VAN", when: "now" });
-  await hb.setBookNowPrice("L1", 4000);
-  assert.equal(seen[1].init.method, "PATCH");
-  assert.deepEqual(JSON.parse(seen[1].init.body), { bookNowPence: 4000 });
-  await hb.withdrawLoad("L1");
-  assert.match(seen[2].url, /\/api\/v1\/loads\/L1\/cancel$/);
-  const bad = createHbClient({ apiUrl: "https://partner.example", apiKey: "k", fetchImpl: async () => new Response(JSON.stringify({ low: 5, middle: 4, high: 0 }), { status: 200 }) });
-  await assert.rejects(bad.price({ from: "a", to: "b", vehicle: "swb", when: "now" }));
+  const hb = createHbClient({ apiUrl: "https://partner.example/", apiKey: "hb_test_k", fetchImpl });
+
+  assert.deepEqual(await hb.price({ from: "LE1 1AA", to: "M1 2AB", vehicle: "lwb", when: "now" }), { low: 7000, middle: 9000, high: 11000, distanceMiles: 96 });
+  const priceUrl = new URL(seen[0].url);
+  assert.equal(seen[0].init.method, "GET");
+  assert.equal(priceUrl.origin + priceUrl.pathname, "https://partner.example/api/v1/price");
+  assert.equal(priceUrl.searchParams.get("from"), "LE1 1AA");
+  assert.equal(priceUrl.searchParams.get("vehicleClass"), "LWB_VAN");
+  assert.equal(priceUrl.searchParams.get("when"), "now");
+  assert.equal(seen[0].init.headers.Authorization, "Bearer hb_test_k");
+
+  const booking = { ref: "SDC-ABC234", job: JOB, details: DETAILS, plan: { sameDay: true, collectDate: "2026-12-07" }, cover: { currentPence: 9000 } };
+  assert.deepEqual(await hb.postLoad(booking, { collectWithinMins: 120 }), { loadId: "L1", loadRef: "R1", bookNowPence: 9000, trackingUrl: "https://partner.example/t/x" });
+  assert.equal(seen[1].init.headers["Idempotency-Key"], "sdc-booking/SDC-ABC234");
+  assert.equal(JSON.parse(seen[1].init.body).pricingMode, "BOOK_NOW");
+
+  await hb.setBookNowPrice("L1", 9500, 12000);
+  assert.equal(seen[2].init.method, "POST");
+  assert.match(seen[2].url, /\/api\/v1\/loads\/L1\/price$/);
+  assert.deepEqual(JSON.parse(seen[2].init.body), { bookNowPence: 9500, ceilingPence: 12000 });
+
+  next = reply(409, { error: "x", code: "booked", status: "BOOKED" });
+  await assert.rejects(hb.setBookNowPrice("L1", 9600, 12000), (e) => e instanceof HbError && e.code === "booked");
+
+  assert.deepEqual(await hb.withdrawLoad("L1", "Not covered"), { withdrawn: true, already: false });
+  assert.equal(seen[4].init.method, "DELETE");
+  assert.equal(new URL(seen[4].url).searchParams.get("reason"), "Not covered");
+  next = reply(409, { code: "booked", status: "EXPIRED" });
+  assert.deepEqual(await hb.withdrawLoad("L1"), { withdrawn: true, already: true }, "an expired load is already off");
+  next = reply(409, { code: "booked", status: "IN_TRANSIT" });
+  await assert.rejects(hb.withdrawLoad("L1"), (e) => e.code === "booked");
+
+  assert.deepEqual(await hb.tracking("L1"), { url: "u", steps: [] });
+  next = new Response(JSON.stringify({ error: "Too many requests." }), { status: 429, headers: { "retry-after": "12" } });
+  await assert.rejects(hb.price({ from: "a", to: "b", vehicle: "swb" }), (e) => e.status === 429 && e.retryAfter === 12);
+  next = reply(200, { price: { lowPence: 5, middlePence: 4, highPence: 0 } });
+  await assert.rejects(hb.price({ from: "a", to: "b", vehicle: "swb" }));
+  assert.equal(collectWindowFor(90), 120);
+  assert.equal(collectWindowFor(120), 180);
+  assert.equal(collectWindowFor(500), 180);
+  assert.equal(readCallback({ id: "evt_9", event: "load.expired", data: {} }).kind, "expired");
+  assert.equal(readCallback({ event: "load.delivered", data: { podDocumentUrl: "p" } }, "evt_h").id, "evt_h");
+});
+
+test("price steps carry the ceiling; a carrier taking it mid step or an expired load are handled", async () => {
+  const h = harness();
+  await paidBooking(h);
+  minutes(h, 20);
+  await h.service.runDue();
+  assert.equal(h.calls.raise[0].ceilingPence, 4905, "ceiling is customer price excl VAT x 0.9");
+
+  const off = harness({ raiseError: new HbError("gone", 409, { code: "not_open" }) });
+  const { ref } = await paidBooking(off);
+  minutes(off, 20);
+  await off.service.runDue();
+  assert.equal((await off.store.get(ref)).status, "refunded", "off the board: refunded at once");
+  assert.equal(off.calls.withdraw.length, 0, "nothing to withdraw");
+
+  const taken = harness({ raiseError: new HbError("booked", 409, { code: "booked" }) });
+  const t = await paidBooking(taken);
+  minutes(taken, 20);
+  await taken.service.runDue();
+  const b = await taken.store.get(t.ref);
+  assert.equal(b.status, "posted", "waits for the booked callback");
+  assert.equal(b.cover.currentPence, 3600, "price not recorded as raised");
+});
+
+test("load.expired is uncovered: refunded and apologised, once", async () => {
+  const h = harness();
+  const { ref } = await paidBooking(h);
+  await h.service.handleHbCallback({ id: "evt_e", event: "load.expired", data: { loadId: "load_1", externalRef: ref, status: "EXPIRED" } });
+  await h.service.handleHbCallback({ id: "evt_e", event: "load.expired", data: { loadId: "load_1", externalRef: ref, status: "EXPIRED" } });
+  assert.equal((await h.store.get(ref)).status, "refunded");
+  assert.equal(h.calls.refund.length, 1);
+  assert.equal(h.calls.withdraw.length, 0);
+  assert.equal(h.calls.emails.filter((e) => e.to === "alex@example.com" && /refund/i.test(e.subject)).length, 1);
+});
+
+test("a withdraw refused because a carrier booked it means no refund and an inbox alert", async () => {
+  const h = harness({ withdrawError: new HbError("booked", 409, { code: "booked" }) });
+  const { ref } = await paidBooking(h);
+  minutes(h, 90);
+  await h.service.runDue();
+  assert.equal(h.calls.refund.length, 0);
+  assert.equal((await h.store.get(ref)).status, "needs_attention");
+  assert.ok(h.calls.emails.some((e) => /not refunded/.test(e.subject)));
+  await h.service.handleHbCallback({ id: "evt_b", event: "load.booked", data: { externalRef: ref } });
+  assert.equal((await h.store.get(ref)).status, "booked", "the booked callback still lands");
+});
+
+test("route page from-price and instant price come from one rule", () => {
+  for (const high of [1, 4000, 4321, 7000, 12345]) {
+    assert.equal(customerPrice(high, config()).exVat, customerFromPence(high));
+  }
 });
 
 // ------------------------------------------------------------------ pages

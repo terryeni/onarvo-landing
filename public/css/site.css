@@ -326,3 +326,9 @@ body.cookie-open .sticky-cta { display: none !important; }
 .booking-table th { color: var(--muted); font-weight: 600; width: 34%; }
 .booking-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
 .quote-card [hidden] { display: none !important; }
+.track-steps { list-style: none; margin: 20px 0; padding: 0; }
+.track-steps li { display: flex; gap: 10px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
+.track-steps li.is-done { color: var(--text); }
+.track-dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--line); flex: none; }
+.track-steps li.is-done .track-dot { background: var(--ok); border-color: var(--ok); }
+.track-at { margin-left: auto; color: var(--muted); font-size: 13px; }

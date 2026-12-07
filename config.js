@@ -79,7 +79,6 @@ export function loadConfig(overrides = {}) {
       sameDayCutoff: env("SDC_SAME_DAY_CUTOFF", "14:00"),
       todayByMinHours: Number(env("SDC_TODAY_BY_MIN_HOURS", "3")),
       priceCacheMinutes: Math.max(30, Number(env("SDC_PRICE_CACHE_MINUTES", "30"))),
-      markup: Number(env("SDC_MARKUP", "1.25")),
       marginFloor: Number(env("SDC_MARGIN_FLOOR", "0.9")),
       vatRate: Number(env("SDC_VAT_RATE", "0.2")),
       firstStepMinutes: Number(env("SDC_COVER_FIRST_STEP_MINUTES", "20")),

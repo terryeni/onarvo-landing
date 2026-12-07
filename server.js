@@ -11,7 +11,7 @@ import { validateQuote, newQuoteId, quoteThanksHtml, quoteFormErrorHtml } from "
 import { sendQuoteEmails } from "./lib/mail.js";
 import { clientIp, createRateLimiter } from "./lib/rate-limit.js";
 import { createBookingService } from "./lib/booking.js";
-import { bookingPageHtml } from "./lib/booking-page.js";
+import { bookingPageHtml, trackingPageHtml } from "./lib/booking-page.js";
 import { createHbClient, verifyHbSignature } from "./lib/hb.js";
 import { createStripeClient, verifyStripeSignature } from "./lib/stripe.js";
 import { createMemoryStore, createPgStore } from "./lib/store.js";
@@ -306,14 +306,28 @@ export function createApp({
       json(res, 400, { ok: false, error: "Bad JSON." });
       return;
     }
-    await bookingService.handleHbCallback(payload);
+    await bookingService.handleHbCallback(payload, req.headers["hb-event-id"] || null);
     json(res, 200, { received: true });
   }
 
   const PRIVATE = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" };
 
-  async function handleBookingPage(req, res, ref, url, pod) {
+  async function handleBookingPage(req, res, ref, url, sub) {
     const token = url.searchParams.get("t");
+    if (sub === "track") {
+      const out = await bookingService.trackingFor(ref, token);
+      if (out.status === 302) {
+        send(res, 302, "", { Location: out.location, ...PRIVATE });
+        return;
+      }
+      if (out.status !== 200) {
+        send(res, 404, bookingPageHtml(config, null), { "Content-Type": "text/html; charset=utf-8", ...PRIVATE });
+        return;
+      }
+      send(res, 200, trackingPageHtml(config, out.booking, out.tracking, bookingService.links(out.booking)), { "Content-Type": "text/html; charset=utf-8", ...PRIVATE });
+      return;
+    }
+    const pod = sub === "pod";
     if (pod) {
       const out = await bookingService.podFor(ref, token);
       if (out.status === 200) {
@@ -477,9 +491,9 @@ export function createApp({
         await handleHbWebhook(req, res);
         return;
       }
-      const bookingMatch = /^\/booking\/(SDC-[A-Z0-9]{6})(\/pod)?\/?$/.exec(urlPath);
+      const bookingMatch = /^\/booking\/(SDC-[A-Z0-9]{6})(?:\/(pod|track))?\/?$/.exec(urlPath);
       if (bookingMatch && (req.method === "GET" || req.method === "HEAD")) {
-        await handleBookingPage(req, res, bookingMatch[1], url, Boolean(bookingMatch[2]));
+        await handleBookingPage(req, res, bookingMatch[1], url, bookingMatch[2] || null);
         return;
       }
       if (urlPath === "/health") {
