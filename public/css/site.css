@@ -304,3 +304,6 @@ body.cookie-open .sticky-cta { display: none !important; }
 .facts-note { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
 .facts-note a { color: inherit; }
 .more-links { margin-top: 32px; }
+.all-areas { margin-top: 18px; }
+.all-areas summary { cursor: pointer; font-weight: 600; text-decoration: underline; }
+.all-areas[open] summary { margin-bottom: 12px; }

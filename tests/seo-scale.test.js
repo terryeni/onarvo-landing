@@ -282,8 +282,11 @@ test("no orphans: every route is listed on its origin hub, every hub on /routes"
       assert.ok(text.includes(`href="${child.path}"`), `${child.path} missing from ${service.path}`);
     }
   }
+  // Every town is listed on the /locations hub; the home page keeps only the core towns and links to the hub.
+  const hubPage = (await get("/locations")).text;
+  for (const loc of LOCATIONS) assert.ok(hubPage.includes(`href="${loc.path}"`), `${loc.path} missing from /locations`);
   const home = (await get("/")).text;
-  for (const loc of LOCATIONS) assert.ok(home.includes(`href="${loc.path}"`), `${loc.path} missing from home`);
+  assert.ok(home.includes('href="/locations"'), "home links to /locations");
 });
 
 test("split sitemaps cover every page exactly once and stay under the URL limit", async () => {
