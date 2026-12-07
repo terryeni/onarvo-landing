@@ -31,6 +31,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { routePairs, routeSlug } from "../lib/route-gen.js";
+import { createHbClient } from "../lib/hb.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const SNAPSHOT_FILE = path.join(ROOT, "lib", "data", "prices-snapshot.json");
@@ -51,24 +52,10 @@ export function defaultWhen(now = new Date()) {
   return new Date(`${day}T${String(10 - offset).padStart(2, "0")}:00:00Z`).toISOString();
 }
 
-function validPrice(body) {
-  if (!body || typeof body !== "object") return null;
-  const { low, middle, high, distanceMiles } = body;
-  if (![low, middle, high].every((n) => Number.isFinite(n) && n > 0)) return null;
-  if (!(low <= middle && middle <= high)) return null;
-  return { low, middle, high, distanceMiles: Number.isFinite(distanceMiles) ? distanceMiles : null };
-}
-
+/** One route's band, through the one partner adapter (lib/hb.js) the live booking flow also uses. */
 export async function fetchPrice({ apiUrl, apiKey, from, to, when, fetchImpl = fetch }) {
-  const res = await fetchImpl(`${apiUrl.replace(/\/+$/, "")}/api/v1/price`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
-    body: JSON.stringify({ from, to, vehicleClass: VEHICLE_CLASS, when }),
-  });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const price = validPrice(await res.json());
-  if (!price) throw new Error("unexpected response shape");
-  return price;
+  const hb = createHbClient({ apiUrl, apiKey, fetchImpl, timeoutMs: 15000 });
+  return hb.price({ from, to, vehicle: VEHICLE_CLASS, when });
 }
 
 /** Builds the snapshot object. Returns { snapshot, failures }. */

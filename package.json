@@ -7,8 +7,11 @@
   },
   "scripts": {
     "start": "node server.js",
-    "test": "node --test tests/quote.test.js tests/site.test.js tests/pages.test.js tests/seo-scale.test.js",
-    "lint": "node --check server.js config.js lib/content.js lib/html.js lib/mail.js lib/quote.js lib/rate-limit.js lib/seo.js lib/pages.js lib/locations.js lib/services.js lib/guides.js lib/routes.js lib/hubs.js lib/copy.js lib/page-factory.js lib/quote-form.js lib/render.js lib/gtm.js lib/consent.js lib/data/locations-a.js lib/data/locations-b.js lib/data/locations-c.js lib/data/services.js lib/data/guides-a.js lib/data/guides-b.js lib/data/routes.js lib/data/places.js lib/geo.js lib/prices.js lib/route-gen.js lib/town-gen.js lib/service-town-gen.js lib/route-hubs.js scripts/prices-snapshot.js tests/quote.test.js tests/site.test.js tests/pages.test.js tests/seo-scale.test.js",
+    "test": "node --test tests/quote.test.js tests/site.test.js tests/pages.test.js tests/seo-scale.test.js tests/booking.test.js",
+    "lint": "node --check server.js config.js lib/content.js lib/html.js lib/mail.js lib/quote.js lib/rate-limit.js lib/seo.js lib/pages.js lib/locations.js lib/services.js lib/guides.js lib/routes.js lib/hubs.js lib/copy.js lib/page-factory.js lib/quote-form.js lib/render.js lib/gtm.js lib/consent.js lib/data/locations-a.js lib/data/locations-b.js lib/data/locations-c.js lib/data/services.js lib/data/guides-a.js lib/data/guides-b.js lib/data/routes.js lib/data/places.js lib/geo.js lib/prices.js lib/route-gen.js lib/town-gen.js lib/service-town-gen.js lib/route-hubs.js scripts/prices-snapshot.js lib/time.js lib/pricing.js lib/hb.js lib/stripe.js lib/store.js lib/tokens.js lib/booking.js lib/booking-mail.js lib/booking-page.js public/js/site.js tests/quote.test.js tests/site.test.js tests/pages.test.js tests/seo-scale.test.js tests/booking.test.js",
     "prices:snapshot": "node scripts/prices-snapshot.js"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
   }
 }

@@ -326,3 +326,16 @@ test("POST /api/quote accepts application/x-www-form-urlencoded", async () => {
     await new Promise((resolve) => app.close(resolve));
   }
 });
+
+test("name box rejects a phone number with a friendly message", async () => {
+  const { looksLikePhone } = await import("../lib/quote.js");
+  for (const bad of ["07123456789", "07123 456 789", "+44 7123 456789", "Tel 07123456789"]) {
+    const result = validateQuote({ ...valid, name: bad });
+    assert.equal(result.ok, false, bad);
+    assert.match(result.errors.name, /phone field/);
+  }
+  for (const good of ["Alex Reed", "Unit 4 Stores", "Jo", "R2D2 Smith"]) {
+    assert.equal(looksLikePhone(good), false, good);
+    assert.equal(validateQuote({ ...valid, name: good }).ok, true, good);
+  }
+});

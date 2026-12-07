@@ -183,13 +183,14 @@ test("with the committed snapshot empty, no route shows a pound figure", async (
   }
 });
 
-test("the snapshot script posts each route and keeps the engine's figures", async () => {
+test("the snapshot script prices each route and keeps the engine's figures", async () => {
   const calls = [];
   const fakeFetch = async (url, init) => {
-    calls.push({ url, init, body: JSON.parse(init.body) });
-    const body = JSON.parse(init.body);
+    const u = new URL(url);
+    const body = Object.fromEntries(u.searchParams);
+    calls.push({ url: u.origin + u.pathname, init, body });
     if (body.to === place("glasgow").postcode) return { ok: false, status: 500, json: async () => ({}) };
-    return { ok: true, json: async () => ({ low: 5000, middle: 6000, high: 7000, distanceMiles: 42 }) };
+    return { ok: true, json: async () => ({ price: { currency: "GBP", lowPence: 5000, middlePence: 6000, highPence: 7000, miles: 42, estimated: false } }) };
   };
   const pairs = [
     [place("leicester"), place("london")],
